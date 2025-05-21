@@ -4,3 +4,14 @@
     -fx-background-position: center center;
     -fx-background-size: cover;
 }
+
+.paneprofilo{
+    -fx-background-size: cover;
+    -fx-background-color: #343434;
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center center;
+}
+
+.pane-anagrafico {
+-fx-background-color: linear-gradient(from 0% 100% to 0% 0%, #000000 0%, #6d7575 100%);
+}
