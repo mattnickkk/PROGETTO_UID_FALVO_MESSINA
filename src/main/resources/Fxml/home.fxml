@@ -10,9 +10,9 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="base" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="anchor-pane" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.HomeController">
+<AnchorPane fx:id="base" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="anchor-pane" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.HomeController">
    <children>
-      <HBox layoutY="293.0" prefHeight="40.0" prefWidth="500.0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="-4.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <HBox layoutY="293.0" prefHeight="40.0" prefWidth="500.0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
             <Region prefHeight="40.0" prefWidth="58.0" HBox.hgrow="ALWAYS" />
             <Button fx:id="buttonhome" alignment="TOP_CENTER" contentDisplay="CENTER" layoutY="4.0" mnemonicParsing="false" prefHeight="14.0" prefWidth="59.0" style="-fx-background-color: transparent;">
@@ -47,7 +47,7 @@
             <Region prefHeight="200.0" prefWidth="40.0" HBox.hgrow="ALWAYS" />
          </children>
       </HBox>
-      <HBox layoutX="-4.0" layoutY="14.0" prefHeight="50.0" prefWidth="200.0">
+      <HBox layoutX="-4.0" layoutY="14.0" prefHeight="50.0" prefWidth="200.0" AnchorPane.bottomAnchor="336.0" AnchorPane.leftAnchor="-4.0" AnchorPane.rightAnchor="404.0" AnchorPane.topAnchor="14.0">
          <children>
             <Region prefHeight="50.0" prefWidth="30.0" />
             <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
@@ -63,6 +63,46 @@
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
+            </Label>
+         </children>
+      </HBox>
+      <HBox layoutX="43.0" layoutY="100.0" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-background-color: black;">
+         <children>
+            <ImageView fitHeight="53.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Icons/user-account-home.png" />
+               </image>
+               <HBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </HBox.margin>
+            </ImageView>
+            <Label alignment="CENTER" contentDisplay="CENTER" depthTest="DISABLE" maxHeight="90.0" maxWidth="400.0" prefHeight="76.0" prefWidth="169.0" text="Nome Cognome" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+            </Label>
+         </children>
+      </HBox>
+      <HBox layoutX="445.0" layoutY="110.0" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-background-color: black;">
+         <children>
+            <ImageView fitHeight="53.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../Icons/user-account-home.png" />
+               </image>
+               <HBox.margin>
+                  <Insets left="10.0" top="10.0" />
+               </HBox.margin>
+            </ImageView>
+            <Label alignment="CENTER" contentDisplay="CENTER" depthTest="DISABLE" maxHeight="90.0" maxWidth="400.0" prefHeight="76.0" prefWidth="169.0" text="Nome Cognome" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+               <font>
+                  <Font name="System Bold" size="18.0" />
+               </font>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
             </Label>
          </children>
       </HBox>
