@@ -8,103 +8,142 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="base" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="500.0" prefWidth="800.0" styleClass="anchor-pane" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.HomeController">
+<AnchorPane fx:id="base" prefHeight="600.0" prefWidth="800.0" styleClass="anchor-pane"
+            stylesheets="@stile.css"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="Controller.HomeController">
+
    <children>
-      <HBox layoutY="293.0" prefHeight="40.0" prefWidth="500.0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+
+      <!-- Top Bar: Logo + Testo -->
+      <HBox spacing="10" AnchorPane.leftAnchor="10" AnchorPane.topAnchor="10">
+         <padding>
+            <Insets bottom="10" left="10" right="10" top="10" />
+         </padding>
          <children>
-            <Region prefHeight="40.0" prefWidth="58.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="buttonhome" alignment="TOP_CENTER" contentDisplay="CENTER" layoutY="4.0" mnemonicParsing="false" prefHeight="14.0" prefWidth="59.0" style="-fx-background-color: transparent;">
+            <ImageView fitHeight="40.0" fitWidth="40.0" preserveRatio="true">
+               <image>
+                  <Image url="@../Images/logonosfondo.png" />
+               </image>
+            </ImageView>
+            <Label text="Get in the game." textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="6.0" top="11.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+
+      <!-- Main Vertical Layout -->
+      <VBox layoutY="74.4" prefHeight="466.0" prefWidth="760.0" spacing="20.0"
+            AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0"
+            AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="74.0" VBox.vgrow="ALWAYS">
+
+         <!-- User Info Row -->
+         <HBox prefWidth="760.0" spacing="10">
+            <ImageView fitHeight="50.0" fitWidth="50.0" preserveRatio="true">
+               <image>
+                  <Image url="@../Icons/user-account-home.png" />
+               </image>
+            </ImageView>
+            <Label text="Nome Utente" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="15.0" />
+               </font>
+               <padding>
+                  <Insets top="10.0" />
+               </padding>
+            </Label>
+         </HBox>
+
+         <!-- Main Content Area -->
+         <HBox spacing="20.0" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <!-- Calendar -->
+            <VBox alignment="TOP_CENTER" spacing="10"
+                  style="-fx-background-color: black; -fx-background-radius: 20;"
+                  HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="20" />
+               </padding>
+               <Label text="CALENDARIO" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="14.0" />
+                  </font>
+               </Label>
+               <Label text="Qui appariranno le partite prenotate" textFill="WHITE" wrapText="true" />
+            </VBox>
+
+            <!-- Matches -->
+            <VBox alignment="TOP_CENTER" spacing="10"
+                  style="-fx-background-color: black; -fx-background-radius: 20;"
+                  HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+               <padding>
+                  <Insets bottom="20" left="20" right="20" top="20" />
+               </padding>
+               <Label text="PARTITE NELLA ZONA" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="14.0" />
+                  </font>
+               </Label>
+               <Label text="Qui appariranno le partite disponibili" textFill="WHITE" wrapText="true" />
+            </VBox>
+         </HBox>
+      </VBox>
+
+      <!-- Bottom Navigation Bar (responsive) -->
+      <HBox alignment="CENTER" prefHeight="50.0" spacing="0"
+            style="-fx-background-color: #343434;"
+            AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+         <children>
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button fx:id="buttonhome" mnemonicParsing="false" style="-fx-background-color: transparent;">
                <graphic>
-                  <ImageView fitHeight="2305.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
                      <image>
                         <Image url="@../Icons/home512px.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Region prefHeight="41.0" prefWidth="0.0" HBox.hgrow="ALWAYS" />
-            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="14.0" prefWidth="59.0" style="-fx-background-color: transparent;">
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button fx:id="buttonmatch" mnemonicParsing="false" style="-fx-background-color: transparent;">
                <graphic>
-                  <ImageView fx:id="buttonmatch" fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
                      <image>
                         <Image url="@../Icons/campobianco512px.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Region prefHeight="41.0" prefWidth="17.0" HBox.hgrow="ALWAYS" />
-            <Button fx:id="Homebuttonprofile" alignment="TOP_CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#showprofile" prefHeight="14.0" prefWidth="59.0" style="-fx-background-color: transparent;">
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button fx:id="Homebuttonprofile" mnemonicParsing="false" onAction="#showprofile"
+                    style="-fx-background-color: transparent;">
                <graphic>
-                  <ImageView fitHeight="30.0" fitWidth="30.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
                      <image>
                         <Image url="@../Icons/profilebianco512px.png" />
                      </image>
                   </ImageView>
                </graphic>
             </Button>
-            <Region prefHeight="200.0" prefWidth="40.0" HBox.hgrow="ALWAYS" />
+
+            <Region HBox.hgrow="ALWAYS" />
+
          </children>
       </HBox>
-      <HBox layoutX="-4.0" layoutY="14.0" prefHeight="50.0" prefWidth="200.0" AnchorPane.bottomAnchor="336.0" AnchorPane.leftAnchor="-4.0" AnchorPane.rightAnchor="404.0" AnchorPane.topAnchor="14.0">
-         <children>
-            <Region prefHeight="50.0" prefWidth="30.0" />
-            <ImageView fitHeight="50.0" fitWidth="50.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../Images/logonosfondo.png" />
-               </image>
-            </ImageView>
-            <Region prefHeight="50.0" prefWidth="4.0" />
-            <Label alignment="BOTTOM_CENTER" text="Get in the game." textAlignment="CENTER" textFill="WHITE" HBox.hgrow="ALWAYS">
-               <padding>
-                  <Insets top="20.0" />
-               </padding>
-               <font>
-                  <Font name="System Bold" size="13.0" />
-               </font>
-            </Label>
-         </children>
-      </HBox>
-      <HBox layoutX="43.0" layoutY="100.0" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-background-color: black;">
-         <children>
-            <ImageView fitHeight="53.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../Icons/user-account-home.png" />
-               </image>
-               <HBox.margin>
-                  <Insets left="10.0" top="10.0" />
-               </HBox.margin>
-            </ImageView>
-            <Label alignment="CENTER" contentDisplay="CENTER" depthTest="DISABLE" maxHeight="90.0" maxWidth="400.0" prefHeight="76.0" prefWidth="169.0" text="Nome Cognome" textAlignment="CENTER" textFill="WHITE" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-            </Label>
-         </children>
-      </HBox>
-      <HBox layoutX="445.0" layoutY="110.0" style="-fx-background-radius: 20; -fx-border-radius: 20; -fx-background-color: black;">
-         <children>
-            <ImageView fitHeight="53.0" fitWidth="65.0" pickOnBounds="true" preserveRatio="true">
-               <image>
-                  <Image url="@../Icons/user-account-home.png" />
-               </image>
-               <HBox.margin>
-                  <Insets left="10.0" top="10.0" />
-               </HBox.margin>
-            </ImageView>
-            <Label alignment="CENTER" contentDisplay="CENTER" depthTest="DISABLE" maxHeight="90.0" maxWidth="400.0" prefHeight="76.0" prefWidth="169.0" text="Nome Cognome" textAlignment="CENTER" textFill="WHITE" wrapText="true">
-               <font>
-                  <Font name="System Bold" size="18.0" />
-               </font>
-               <opaqueInsets>
-                  <Insets />
-               </opaqueInsets>
-            </Label>
-         </children>
-      </HBox>
+
    </children>
 </AnchorPane>

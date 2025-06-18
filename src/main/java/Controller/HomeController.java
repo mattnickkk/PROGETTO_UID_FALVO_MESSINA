@@ -17,7 +17,7 @@ public class HomeController {
     private Button buttonhome;
 
     @FXML
-    private ImageView buttonmatch;
+    private Button buttonmatch;
 
 
     @FXML
