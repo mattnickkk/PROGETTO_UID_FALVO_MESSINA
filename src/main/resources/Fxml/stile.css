@@ -6,19 +6,22 @@
 }
 
 .paneprofilo{
-    -fx-background-size: cover;
-    -fx-background-color: #343434;
-    -fx-background-repeat: no-repeat;
-    -fx-background-position: center center;
+    -fx-background-image: url("sfondoblurratoasd.jpg");
+        -fx-background-repeat: no-repeat;
+        -fx-background-position: center center;
+        -fx-background-size: cover;
 }
 
-.pane-anagrafico {
--fx-background-color: linear-gradient(from 0% 100% to 0% 0%, #000000 0%, #6d7575 100%);
-}
 
 .border-pane {
     -fx-background-image: url("sfondoblurratoasd.jpg");
     -fx-background-repeat: no-repeat;
     -fx-background-position: center center;
     -fx-background-size: cover;
+}
+
+.riquadro {
+    -fx-background-color: "black";
+    -fx-background-radius: 10;
+    -fx-padding: 15;
 }
