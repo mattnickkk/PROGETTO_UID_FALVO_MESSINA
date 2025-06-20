@@ -70,11 +70,9 @@
             </HBox>
          </children>
       </VBox>
-
-      <!-- Bottom bar con i bottoni -->
-      <HBox alignment="CENTER" prefHeight="40.0" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <HBox alignment="CENTER" layoutY="460.0" prefHeight="40.0" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
-            <Region maxWidth="0.0" minHeight="40.0" minWidth="165.0" />
+            <Region HBox.hgrow="ALWAYS" />
             <Button fx:id="buttonhome" onAction="#showhome" style="-fx-background-color: transparent; -fx-cursor: hand;">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
@@ -84,7 +82,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Region minHeight="40.0" minWidth="165.0" />
+            <Region HBox.hgrow="ALWAYS" />
             <Button fx:id="buttonmatch" style="-fx-background-color: transparent; -fx-cursor: hand;">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
@@ -94,7 +92,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Region minWidth="165.0" />
+            <Region HBox.hgrow="ALWAYS" />
             <Button fx:id="Homebuttonprofile" onAction="#showprofile" style="-fx-background-color: transparent; -fx-cursor: hand;">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
@@ -104,7 +102,7 @@
                   </ImageView>
                </graphic>
             </Button>
-            <Region minHeight="40.0" minWidth="165.0" />
+            <Region HBox.hgrow="ALWAYS" />
          </children>
       </HBox>
 

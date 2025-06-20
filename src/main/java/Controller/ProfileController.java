@@ -29,7 +29,6 @@ public class ProfileController {
     }
 
     public void showhome(ActionEvent actionEvent) {
-        System.out.println("Button Profilo Cliccato Sono entrato nella funzione");
         try {
             AnchorPane profilePane = FXMLLoader.load(getClass().getResource("/Fxml/home.fxml"));
 
