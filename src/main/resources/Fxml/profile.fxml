@@ -7,6 +7,7 @@
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -36,7 +37,7 @@
       </HBox>
 
       <!-- Contenuto centrale -->
-      <VBox fx:id="contenutoCentrale" spacing="20" AnchorPane.topAnchor="80.0" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" alignment="TOP_CENTER">
+      <VBox fx:id="contenutoCentrale" alignment="TOP_CENTER" spacing="20" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="80.0">
          <children>
             <Label fx:id="benvenutoLabel" text="Benvenuto, {NOME UTENTE}" textFill="WHITE">
                <font>
@@ -44,25 +45,25 @@
                </font>
             </Label>
 
-            <HBox spacing="20" alignment="CENTER" VBox.vgrow="ALWAYS">
+            <HBox alignment="CENTER" spacing="20" VBox.vgrow="ALWAYS">
                <children>
 
                   <!-- Pannello anagrafico -->
-                  <VBox fx:id="boxAnagrafica" styleClass="riquadro" prefWidth="200" prefHeight="200" alignment="CENTER" spacing="10" VBox.vgrow="ALWAYS" HBox.hgrow="ALWAYS">
-                     <Label text="Dati anagrafici" textFill="WHITE"/>
+                  <VBox fx:id="boxAnagrafica" alignment="CENTER" prefHeight="200" prefWidth="200" spacing="10" styleClass="riquadro" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+                     <Label text="Dati anagrafici" textFill="WHITE" />
                   </VBox>
 
                   <!-- Colonna di destra -->
                   <VBox spacing="10" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
 
                      <!-- Pannello livello -->
-                     <VBox fx:id="boxLivello" styleClass="riquadro" prefHeight="100" alignment="CENTER" spacing="10" VBox.vgrow="ALWAYS">
-                        <Label text="Livello utente" textFill="WHITE"/>
+                     <VBox fx:id="boxLivello" alignment="CENTER" prefHeight="100" spacing="10" styleClass="riquadro" VBox.vgrow="ALWAYS">
+                        <Label text="Livello utente" textFill="WHITE" />
                      </VBox>
 
                      <!-- Pannello statistiche -->
-                     <VBox fx:id="boxStatistiche" styleClass="riquadro" alignment="CENTER" spacing="10" VBox.vgrow="ALWAYS">
-                        <Label text="Statistiche giocatore" textFill="WHITE"/>
+                     <VBox fx:id="boxStatistiche" alignment="CENTER" spacing="10" styleClass="riquadro" VBox.vgrow="ALWAYS">
+                        <Label text="Statistiche giocatore" textFill="WHITE" />
                      </VBox>
                   </VBox>
                </children>
@@ -73,7 +74,8 @@
       <!-- Bottom bar con i bottoni -->
       <HBox alignment="CENTER" prefHeight="40.0" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
          <children>
-            <Button fx:id="buttonhome" style="-fx-background-color: transparent; -fx-cursor: hand;" onAction="#showhome">
+            <Region maxWidth="0.0" minHeight="40.0" minWidth="165.0" />
+            <Button fx:id="buttonhome" onAction="#showhome" style="-fx-background-color: transparent; -fx-cursor: hand;">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
                      <image>
@@ -82,6 +84,7 @@
                   </ImageView>
                </graphic>
             </Button>
+            <Region minHeight="40.0" minWidth="165.0" />
             <Button fx:id="buttonmatch" style="-fx-background-color: transparent; -fx-cursor: hand;">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
@@ -91,6 +94,7 @@
                   </ImageView>
                </graphic>
             </Button>
+            <Region minWidth="165.0" />
             <Button fx:id="Homebuttonprofile" onAction="#showprofile" style="-fx-background-color: transparent; -fx-cursor: hand;">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
@@ -100,6 +104,7 @@
                   </ImageView>
                </graphic>
             </Button>
+            <Region minHeight="40.0" minWidth="165.0" />
          </children>
       </HBox>
 
