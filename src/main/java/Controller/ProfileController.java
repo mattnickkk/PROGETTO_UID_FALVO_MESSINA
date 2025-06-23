@@ -3,11 +3,14 @@ package Controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import java.net.URL;
+import java.util.ResourceBundle;
 
-public class ProfileController {
+public class ProfileController implements Initializable {
     @FXML
     private AnchorPane baseProfilo;
     @FXML
@@ -20,7 +23,7 @@ public class ProfileController {
     private Button Profilebuttonprofile;
 
     @FXML
-    private Label labelbenvenuto;
+    private Label benvenutoLabel;
 
     @FXML
     void showprofile(ActionEvent event) {
@@ -40,6 +43,14 @@ public class ProfileController {
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println("Errore nel caricamento home.fxml");
+        }
+    }
+
+    @Override
+    public void initialize(URL location, ResourceBundle resources) {
+        String username = UserSession.getUsername();
+        if (username != null && benvenutoLabel != null) {
+            benvenutoLabel.setText("Benvenuto, " + username);
         }
     }
 }

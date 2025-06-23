@@ -11,11 +11,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="base" prefHeight="600.0" prefWidth="800.0" styleClass="anchor-pane" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.HomeController">
+<AnchorPane fx:id="base" styleClass="anchor-pane" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.HomeController">
    <children>
 
       <!-- Top Bar -->
-      <HBox spacing="10" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20">
+      <HBox spacing="10" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20" HBox.hgrow="ALWAYS" fillHeight="true">
          <padding>
             <Insets bottom="10" left="10" right="10" top="10" />
          </padding>
@@ -37,13 +37,11 @@
       </HBox>
 
       <!-- Main Area -->
-      <VBox spacing="20" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="90.0">
-
+      <VBox spacing="20" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="90.0" VBox.vgrow="ALWAYS" fillWidth="true">
          <!-- Top Cards -->
          <HBox spacing="20">
-
             <!-- Card: User Info -->
-            <VBox alignment="CENTER" spacing="10" style="-fx-background-color: black; -fx-background-radius: 20;" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER" spacing="10" style="-fx-background-color: black; -fx-background-radius: 20;" HBox.hgrow="ALWAYS" VBox.vgrow="NEVER" minHeight="80" maxHeight="120">
                <padding>
                   <Insets bottom="15" left="20" right="20" top="15" />
                </padding>
@@ -52,20 +50,17 @@
                      <Image url="@../Icons/user-account-home.png" />
                   </image>
                </ImageView>
-               <Label text="Nome Utente" textFill="WHITE">
+               <Label fx:id="homeUsernameLabel" text="Nome Utente" textFill="WHITE">
                   <font>
                      <Font name="System Bold" size="15.0" />
                   </font>
                </Label>
             </VBox>
-
             <!-- Card: Social -->
-            <VBox alignment="CENTER" prefHeight="114.0" prefWidth="141.0" spacing="15" style="-fx-background-color: black; -fx-background-radius: 20;" HBox.hgrow="ALWAYS">
+            <VBox alignment="CENTER" prefHeight="114.0" prefWidth="141.0" spacing="15" style="-fx-background-color: black; -fx-background-radius: 20;" HBox.hgrow="ALWAYS" VBox.vgrow="NEVER" minHeight="80" maxHeight="120">
                <padding>
                   <Insets bottom="15" left="20" right="20" top="15" />
                </padding>
-
-               <!-- Instagram Row -->
                <HBox alignment="CENTER" spacing="10">
                   <ImageView fitHeight="24.0" fitWidth="24.0" preserveRatio="true">
                      <image>
@@ -78,8 +73,6 @@
                      </font>
                   </Label>
                </HBox>
-
-               <!-- YouTube Row -->
                <HBox alignment="CENTER" spacing="10">
                   <ImageView fitHeight="24.0" fitWidth="30.0" preserveRatio="true">
                      <image>
@@ -93,12 +86,9 @@
                   </Label>
                </HBox>
             </VBox>
-
          </HBox>
-
          <!-- Bottom Cards -->
          <HBox spacing="20" VBox.vgrow="ALWAYS">
-
             <!-- CALENDARIO -->
             <VBox alignment="TOP_CENTER" spacing="10" style="-fx-background-color: black; -fx-background-radius: 20;" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
                <padding>
@@ -111,7 +101,6 @@
                </Label>
                <Label text="Qui appariranno le partite prenotate" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
             </VBox>
-
             <!-- PARTITE NELLA ZONA -->
             <VBox alignment="TOP_CENTER" spacing="10" style="-fx-background-color: black; -fx-background-radius: 20;" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
                <padding>
@@ -124,12 +113,11 @@
                </Label>
                <Label text="Qui appariranno le partite disponibili" textAlignment="CENTER" textFill="WHITE" wrapText="true" />
             </VBox>
-
          </HBox>
       </VBox>
 
       <!-- Bottom Nav -->
-      <HBox alignment="CENTER" prefHeight="40.0" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+      <HBox alignment="CENTER" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" HBox.hgrow="ALWAYS" fillHeight="true">
          <children>
             <Region HBox.hgrow="ALWAYS" />
             <Button fx:id="buttonhome" style="-fx-background-color: transparent; -fx-cursor: hand;">

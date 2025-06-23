@@ -25,3 +25,22 @@
     -fx-background-radius: 10;
     -fx-padding: 15;
 }
+
+.login-btn {
+    -fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c);
+    -fx-background-radius: 10;
+    -fx-text-fill: #232526;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #00000044, 4, 0.2, 0, 2);
+}
+.login-btn:hover {
+    -fx-background-color: linear-gradient(to right, #ffff1c, #00c3ff);
+    -fx-background-radius: 10;
+    -fx-text-fill: #232526;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, #00000044, 4, 0.2, 0, 2);
+}
