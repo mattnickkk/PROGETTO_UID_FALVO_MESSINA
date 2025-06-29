@@ -83,7 +83,7 @@
                </graphic>
             </Button>
             <Region HBox.hgrow="ALWAYS" />
-            <Button fx:id="buttonmatch" style="-fx-background-color: transparent; -fx-cursor: hand;">
+            <Button fx:id="buttonmatch" onAction="#showCreateMatch" style="-fx-background-color: transparent; -fx-cursor: hand;">
                <graphic>
                   <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
                      <image>

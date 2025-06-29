@@ -40,6 +40,11 @@ public class LoginController {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/home.fxml"));
                 Parent root = loader.load();
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+                // Imposta le dimensioni iniziali
+                stage.setWidth(800);
+                stage.setHeight(600);
+
                 stage.setScene(new Scene(root));
             } catch (Exception e) {
                 e.printStackTrace();

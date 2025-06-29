@@ -46,6 +46,21 @@ public class ProfileController implements Initializable {
         }
     }
 
+    public void showCreateMatch(ActionEvent actionEvent) {
+        try {
+            AnchorPane createMatchPane = FXMLLoader.load(getClass().getResource("/Fxml/create-match.fxml"));
+
+            // Bind della dimensione alla root corrente (base)
+            createMatchPane.prefWidthProperty().bind(baseProfilo.widthProperty());
+            createMatchPane.prefHeightProperty().bind(baseProfilo.heightProperty());
+
+            baseProfilo.getChildren().setAll(createMatchPane);
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Errore nel caricamento create-match.fxml");
+        }
+    }
+
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         String username = UserSession.getUsername();
