@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="base" styleClass="anchor-pane" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.CreateMatchController"
+           prefWidth="800" prefHeight="600">
+   <children>
+
+      <!-- Top Bar -->
+      <HBox spacing="10" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="20" HBox.hgrow="ALWAYS" fillHeight="true">
+         <padding>
+            <Insets bottom="10" left="10" right="10" top="10" />
+         </padding>
+         <children>
+            <ImageView fitHeight="40.0" fitWidth="40.0" preserveRatio="true">
+               <image>
+                  <Image url="@../Images/logonosfondo.png" />
+               </image>
+            </ImageView>
+            <Label text="Crea una nuova partita" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="13.0" />
+               </font>
+               <HBox.margin>
+                  <Insets left="6.0" top="11.0" />
+               </HBox.margin>
+            </Label>
+         </children>
+      </HBox>
+
+      <!-- Main Content -->
+      <VBox spacing="15" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="90.0" VBox.vgrow="ALWAYS" fillWidth="true">
+         <padding>
+            <Insets bottom="20" left="20" right="20" top="20" />
+         </padding>
+         
+         <!-- Form Container -->
+         <VBox spacing="15" style="-fx-background-color: rgba(0,0,0,0.8); -fx-background-radius: 20;" VBox.vgrow="ALWAYS">
+            <padding>
+               <Insets bottom="30" left="30" right="30" top="30" />
+            </padding>
+            
+            <!-- Zona -->
+            <VBox spacing="5">
+               <Label text="Zona (Provincia):" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="12.0" />
+                  </font>
+               </Label>
+               <ComboBox fx:id="zonaComboBox" promptText="Seleziona la provincia" prefHeight="40.0" />
+            </VBox>
+            
+            <!-- Numero Giocatori -->
+            <VBox spacing="5">
+               <Label text="Numero di giocatori:" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="12.0" />
+                  </font>
+               </Label>
+               <TextField fx:id="numGiocatoriField" promptText="Es. 10" prefHeight="40.0" />
+            </VBox>
+            
+            <!-- Durata -->
+            <VBox spacing="5">
+               <Label text="Durata (minuti):" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="12.0" />
+                  </font>
+               </Label>
+               <TextField fx:id="durataField" promptText="Es. 90" prefHeight="40.0" />
+            </VBox>
+            
+            <!-- Orario -->
+            <VBox spacing="5">
+               <Label text="Orario:" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="12.0" />
+                  </font>
+               </Label>
+               <HBox spacing="10">
+                  <DatePicker fx:id="dataPicker" promptText="Data" HBox.hgrow="ALWAYS" />
+                  <ComboBox fx:id="oraComboBox" promptText="Ora" prefWidth="100" />
+                  <ComboBox fx:id="minutiComboBox" promptText="Minuti" prefWidth="100" />
+               </HBox>
+            </VBox>
+            
+            <!-- Luogo -->
+            <VBox spacing="5">
+               <Label text="Luogo:" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="12.0" />
+                  </font>
+               </Label>
+               <TextField fx:id="luogoField" promptText="Es. Campo Comunale di Milano" prefHeight="40.0" />
+            </VBox>
+            
+            <!-- Prezzo per giocatore -->
+            <VBox spacing="5">
+               <Label text="Prezzo per giocatore (€):" textFill="WHITE">
+                  <font>
+                     <Font name="System Bold" size="12.0" />
+                  </font>
+               </Label>
+               <TextField fx:id="prezzoField" promptText="Es. 15.00" prefHeight="40.0" />
+            </VBox>
+            
+            <!-- Buttons -->
+            <HBox spacing="15" alignment="CENTER">
+               <Button fx:id="createButton" text="Crea Partita" onAction="#handleCreateMatch" style="-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-cursor: hand;" prefHeight="45.0" prefWidth="150.0" />
+               <Button fx:id="cancelButton" text="Annulla" onAction="#handleCancel" style="-fx-background-color: transparent; -fx-border-color: white; -fx-border-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 14px; -fx-cursor: hand;" prefHeight="45.0" prefWidth="150.0" />
+            </HBox>
+            
+            <!-- Message Label -->
+            <Label fx:id="messageLabel" text="" textFill="#ff4b2b" alignment="CENTER" />
+            
+         </VBox>
+      </VBox>
+
+      <!-- Bottom Nav -->
+      <HBox alignment="CENTER" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" HBox.hgrow="ALWAYS" fillHeight="true">
+         <children>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="buttonhome" onAction="#goToHome" style="-fx-background-color: transparent; -fx-cursor: hand;">
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
+                     <image>
+                        <Image url="@../Icons/home512px.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="buttonmatch" onAction="#goToCreateMatch" style="-fx-background-color: transparent; -fx-cursor: hand;">
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
+                     <image>
+                        <Image url="@../Icons/campobianco512px.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Region HBox.hgrow="ALWAYS" />
+            <Button fx:id="buttonprofile" onAction="#goToProfile" style="-fx-background-color: transparent; -fx-cursor: hand;">
+               <graphic>
+                  <ImageView fitHeight="30.0" fitWidth="30.0" preserveRatio="true">
+                     <image>
+                        <Image url="@../Icons/profilebianco512px.png" />
+                     </image>
+                  </ImageView>
+               </graphic>
+            </Button>
+            <Region HBox.hgrow="ALWAYS" />
+         </children>
+      </HBox>
+
+   </children>
+</AnchorPane> 
