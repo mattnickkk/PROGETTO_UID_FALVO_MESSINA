@@ -8,9 +8,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class DatabaseHelper {
-    private static final String DB_URL = "jdbc:mysql://localhost:3306/match4you";
+    private static final String DB_URL = "jdbc:mysql://metro.proxy.rlwy.net:33021/match4you";
     private static final String DB_USER = "root"; // Cambia con il tuo user
-    private static final String DB_PASS = ""; // Cambia con la tua password
+    private static final String DB_PASS = "iuoOkZHVEgpqtTIaORsXDZINzXqCArKd"; // Cambia con la tua password
 
     // Inserisce n utenti random nella tabella utenti
     public static void populateRandomUsers(int n) {
