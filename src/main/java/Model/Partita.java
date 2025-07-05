@@ -13,6 +13,7 @@ public class Partita {
     private BigDecimal prezzoPerGiocatore;
     private int creatoreId;
     private String creatoreUsername; // per mostrare il nome del creatore
+    private int numPrenotazioni; // numero di persone prenotate
 
     // Costruttore completo
     public Partita(int id, String zona, int numGiocatori, int durata, LocalDateTime orario,
@@ -26,6 +27,7 @@ public class Partita {
         this.prezzoPerGiocatore = prezzoPerGiocatore;
         this.creatoreId = creatoreId;
         this.creatoreUsername = creatoreUsername;
+        this.numPrenotazioni = 0; // Inizialmente 0, verrà aggiornato dal database
     }
 
     // Costruttore per creare nuova partita (senza ID)
@@ -67,6 +69,9 @@ public class Partita {
 
     public String getCreatoreUsername() { return creatoreUsername; }
     public void setCreatoreUsername(String creatoreUsername) { this.creatoreUsername = creatoreUsername; }
+
+    public int getNumPrenotazioni() { return numPrenotazioni; }
+    public void setNumPrenotazioni(int numPrenotazioni) { this.numPrenotazioni = numPrenotazioni; }
 
     @Override
     public String toString() {

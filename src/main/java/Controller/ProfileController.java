@@ -7,6 +7,10 @@ import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.Node;
+import javafx.stage.Stage;
 import java.net.URL;
 import java.util.ResourceBundle;
 
@@ -24,6 +28,9 @@ public class ProfileController implements Initializable {
 
     @FXML
     private Label benvenutoLabel;
+
+    @FXML
+    private Button logoutButton;
 
     @FXML
     void showprofile(ActionEvent event) {
@@ -58,6 +65,28 @@ public class ProfileController implements Initializable {
         } catch (Exception e) {
             e.printStackTrace();
             System.out.println("Errore nel caricamento create-match.fxml");
+        }
+    }
+
+    @FXML
+    public void handleLogout(ActionEvent actionEvent) {
+        try {
+            // Clear user session
+            UserSession.setUsername(null);
+
+            // Navigate back to login page using Stage and Scene
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/login.fxml"));
+            Parent root = loader.load();
+            Stage stage = (Stage) ((Node) actionEvent.getSource()).getScene().getWindow();
+
+            // Imposta le dimensioni iniziali
+            stage.setWidth(800);
+            stage.setHeight(600);
+
+            stage.setScene(new Scene(root));
+        } catch (Exception e) {
+            e.printStackTrace();
+            System.out.println("Errore nel caricamento login.fxml");
         }
     }
 

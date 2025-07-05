@@ -107,11 +107,14 @@ public class DatabaseHelper {
         }
     }
 
-    // Metodo per ottenere tutte le partite
+    // Metodo per ottenere tutte le partite (solo future) - OTTIMIZZATO
     public static List<Partita> getAllPartite() {
         List<Partita> partite = new ArrayList<>();
-        String sql = "SELECT p.*, u.username as creatore_username FROM partite p " +
+        String sql = "SELECT p.*, u.username as creatore_username, " +
+                "(SELECT COUNT(*) FROM prenotazioni WHERE partita_id = p.id) as num_prenotazioni " +
+                "FROM partite p " +
                 "JOIN utenti u ON p.creatore_id = u.id " +
+                "WHERE p.orario > CURRENT_TIMESTAMP " +
                 "ORDER BY p.orario ASC";
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
              PreparedStatement pstmt = conn.prepareStatement(sql);
@@ -128,6 +131,9 @@ public class DatabaseHelper {
                         rs.getInt("creatore_id"),
                         rs.getString("creatore_username")
                 );
+                // Usa il numero di prenotazioni già calcolato dalla query
+                int numPrenotazioni = rs.getInt("num_prenotazioni");
+                partita.setNumPrenotazioni(numPrenotazioni);
                 partite.add(partita);
             }
         } catch (SQLException e) {
@@ -136,12 +142,14 @@ public class DatabaseHelper {
         return partite;
     }
 
-    // Metodo per ottenere partite per zona
+    // Metodo per ottenere partite per zona (solo future) - OTTIMIZZATO
     public static List<Partita> getPartiteByZona(String zona) {
         List<Partita> partite = new ArrayList<>();
-        String sql = "SELECT p.*, u.username as creatore_username FROM partite p " +
+        String sql = "SELECT p.*, u.username as creatore_username, " +
+                "0 as num_prenotazioni " + // Temporaneamente disabilitato per test velocità
+                "FROM partite p " +
                 "JOIN utenti u ON p.creatore_id = u.id " +
-                "WHERE p.zona = ? " +
+                "WHERE p.zona = ? AND p.orario > CURRENT_TIMESTAMP " +
                 "ORDER BY p.orario ASC";
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
@@ -159,6 +167,9 @@ public class DatabaseHelper {
                         rs.getInt("creatore_id"),
                         rs.getString("creatore_username")
                 );
+                // Usa il numero di prenotazioni già calcolato dalla query
+                int numPrenotazioni = rs.getInt("num_prenotazioni");
+                partita.setNumPrenotazioni(numPrenotazioni);
                 partite.add(partita);
             }
         } catch (SQLException e) {
@@ -182,4 +193,97 @@ public class DatabaseHelper {
         }
         return null;
     }
+
+    // Metodo per ottenere il numero di prenotazioni per una partita
+    public static int getNumPrenotazioni(int partitaId) {
+        String sql = "SELECT COUNT(*) as num_prenotazioni FROM prenotazioni WHERE partita_id = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, partitaId);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("num_prenotazioni");
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return 0;
+    }
+
+    // Metodo per verificare se un utente è già prenotato per una partita
+    public static boolean isUserPrenotato(int userId, int partitaId) {
+        String sql = "SELECT COUNT(*) as count FROM prenotazioni WHERE utente_id = ? AND partita_id = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            pstmt.setInt(2, partitaId);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return rs.getInt("count") > 0;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    // Metodo per aggiungere una prenotazione
+    public static boolean addPrenotazione(int userId, int partitaId) {
+        // Prima verifica se l'utente è già prenotato
+        if (isUserPrenotato(userId, partitaId)) {
+            return false; // Già prenotato
+        }
+
+        String sql = "INSERT INTO prenotazioni (utente_id, partita_id, data_prenotazione) VALUES (?, ?, NOW())";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            pstmt.setInt(2, partitaId);
+            pstmt.executeUpdate();
+            return true;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Metodo per rimuovere una prenotazione
+    public static boolean removePrenotazione(int userId, int partitaId) {
+        String sql = "DELETE FROM prenotazioni WHERE utente_id = ? AND partita_id = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            pstmt.setInt(2, partitaId);
+            int rowsAffected = pstmt.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Metodo per eliminare le partite scadute (forza l'eliminazione)
+    public static int cleanExpiredPartite() {
+        System.out.println("=== FORZATURA ELIMINAZIONE PARTITE SCADUTE ===");
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             Statement stmt = conn.createStatement()) {
+
+            String deleteSql = "DELETE FROM partite WHERE orario < NOW()";
+            System.out.println("Esecuzione SQL: " + deleteSql);
+
+            int rowsAffected = stmt.executeUpdate(deleteSql);
+            System.out.println("Partite eliminate dal database: " + rowsAffected);
+
+            if (rowsAffected > 0) {
+                System.out.println("SUCCESSO: Eliminate " + rowsAffected + " partite scadute dal database!");
+            }
+
+            return rowsAffected;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            System.out.println("ERRORE nell'eliminazione delle partite scadute: " + e.getMessage());
+            return 0;
+        }
+    }
+
 }

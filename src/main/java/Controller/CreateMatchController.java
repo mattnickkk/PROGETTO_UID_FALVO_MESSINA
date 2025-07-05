@@ -40,14 +40,14 @@ public class CreateMatchController {
     private void initialize() {
         // Popola la ComboBox delle zone con le province italiane
         zonaComboBox.getItems().addAll(
-            "Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino", "Bari", "Barletta-Andria-Trani", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi", "Cagliari", "Caltanissetta", "Campobasso", "Carbonia-Iglesias", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo", "Enna", "Fermo", "Ferrara", "Firenze", "Foggia", "Forlì-Cesena", "Frosinone", "Genova", "Gorizia", "Grosseto", "Imperia", "Isernia", "La Spezia", "L'Aquila", "Latina", "Lecce", "Lecco", "Livorno", "Lodi", "Lucca", "Macerata", "Mantova", "Massa-Carrara", "Matera", "Medio Campidano", "Messina", "Milano", "Modena", "Monza e della Brianza", "Napoli", "Novara", "Nuoro", "Ogliastra", "Olbia-Tempio", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro e Urbino", "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato", "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo", "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Udine", "Varese", "Venezia", "Verbano-Cusio-Ossola", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Viterbo"
+                "Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino", "Bari", "Barletta-Andria-Trani", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi", "Cagliari", "Caltanissetta", "Campobasso", "Carbonia-Iglesias", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo", "Enna", "Fermo", "Ferrara", "Firenze", "Foggia", "Forlì-Cesena", "Frosinone", "Genova", "Gorizia", "Grosseto", "Imperia", "Isernia", "La Spezia", "L'Aquila", "Latina", "Lecce", "Lecco", "Livorno", "Lodi", "Lucca", "Macerata", "Mantova", "Massa-Carrara", "Matera", "Medio Campidano", "Messina", "Milano", "Modena", "Monza e della Brianza", "Napoli", "Novara", "Nuoro", "Ogliastra", "Olbia-Tempio", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro e Urbino", "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato", "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo", "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Udine", "Varese", "Venezia", "Verbano-Cusio-Ossola", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Viterbo"
         );
 
         // Popola le ComboBox per ora e minuti
         for (int i = 0; i < 24; i++) {
             oraComboBox.getItems().add(String.format("%02d", i));
         }
-        for (int i = 0; i < 60; i += 15) {
+        for (int i = 0; i < 60; i++) {
             minutiComboBox.getItems().add(String.format("%02d", i));
         }
 
@@ -67,21 +67,21 @@ public class CreateMatchController {
             String zona = zonaComboBox.getValue();
             int numGiocatori = Integer.parseInt(numGiocatoriField.getText());
             int durata = Integer.parseInt(durataField.getText());
-            
+
             LocalDate data = dataPicker.getValue();
             LocalTime ora = LocalTime.of(
-                Integer.parseInt(oraComboBox.getValue()),
-                Integer.parseInt(minutiComboBox.getValue())
+                    Integer.parseInt(oraComboBox.getValue()),
+                    Integer.parseInt(minutiComboBox.getValue())
             );
             LocalDateTime orario = LocalDateTime.of(data, ora);
-            
+
             String luogo = luogoField.getText();
             BigDecimal prezzo = new BigDecimal(prezzoField.getText());
-            
+
             // Ottieni l'ID dell'utente corrente
             String username = UserSession.getUsername();
             int creatoreId = DatabaseHelper.getUserId(username);
-            
+
             if (creatoreId == -1) {
                 messageLabel.setText("Errore: utente non trovato!");
                 return;
@@ -89,15 +89,21 @@ public class CreateMatchController {
 
             // Crea l'oggetto Partita
             Partita partita = new Partita(zona, numGiocatori, durata, orario, luogo, prezzo, creatoreId);
-            
+
             // Inserisci la partita nel database
             if (DatabaseHelper.insertPartita(partita)) {
+                // Pulisci le partite scadute prima di mostrare il messaggio di successo
+                int partiteEliminate = DatabaseHelper.cleanExpiredPartite();
+                if (partiteEliminate > 0) {
+                    System.out.println("Creazione partita: Eliminate " + partiteEliminate + " partite scadute");
+                }
+
                 messageLabel.setText("✅ Partita creata con successo!");
                 messageLabel.setStyle("-fx-text-fill: #4CAF50; -fx-font-size: 16px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 10;");
-                
+
                 // Pulisci i campi
                 clearFields();
-                
+
                 // Torna alla home dopo 3 secondi
                 new Thread(() -> {
                     try {
@@ -111,7 +117,7 @@ public class CreateMatchController {
                 messageLabel.setText("❌ Errore durante la creazione della partita!");
                 messageLabel.setStyle("-fx-text-fill: #ff4b2b; -fx-font-size: 16px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 10;");
             }
-            
+
         } catch (NumberFormatException e) {
             messageLabel.setText("Errore: inserisci valori numerici validi!");
             messageLabel.setStyle("-fx-text-fill: #ff4b2b;");
@@ -132,13 +138,13 @@ public class CreateMatchController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/home.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            
+
             // Mantieni le dimensioni attuali della finestra
             double currentWidth = stage.getWidth();
             double currentHeight = stage.getHeight();
-            
+
             stage.setScene(new Scene(root));
-            
+
             // Ripristina le dimensioni
             stage.setWidth(currentWidth);
             stage.setHeight(currentHeight);
@@ -153,13 +159,13 @@ public class CreateMatchController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/profile.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            
+
             // Mantieni le dimensioni attuali della finestra
             double currentWidth = stage.getWidth();
             double currentHeight = stage.getHeight();
-            
+
             stage.setScene(new Scene(root));
-            
+
             // Ripristina le dimensioni
             stage.setWidth(currentWidth);
             stage.setHeight(currentHeight);
@@ -211,7 +217,7 @@ public class CreateMatchController {
             messageLabel.setStyle("-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5;");
             return false;
         }
-        
+
         // Validazione numerica
         try {
             int numGiocatori = Integer.parseInt(numGiocatoriField.getText());
@@ -225,7 +231,7 @@ public class CreateMatchController {
             messageLabel.setStyle("-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5;");
             return false;
         }
-        
+
         try {
             int durata = Integer.parseInt(durataField.getText());
             if (durata <= 0 || durata > 180) {
@@ -238,7 +244,7 @@ public class CreateMatchController {
             messageLabel.setStyle("-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5;");
             return false;
         }
-        
+
         try {
             BigDecimal prezzo = new BigDecimal(prezzoField.getText());
             if (prezzo.compareTo(BigDecimal.ZERO) <= 0) {
@@ -251,7 +257,7 @@ public class CreateMatchController {
             messageLabel.setStyle("-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-font-weight: bold; -fx-alignment: center; -fx-padding: 5;");
             return false;
         }
-        
+
         return true;
     }
 
