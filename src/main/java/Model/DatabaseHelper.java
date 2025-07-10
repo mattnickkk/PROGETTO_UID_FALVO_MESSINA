@@ -12,21 +12,6 @@ public class DatabaseHelper {
     private static final String DB_USER = "root"; // Cambia con il tuo user
     private static final String DB_PASS = "iuoOkZHVEgpqtTIaORsXDZINzXqCArKd"; // Cambia con la tua password
 
-    // Inserisce n utenti random nella tabella utenti
-    public static void populateRandomUsers(int n) {
-        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
-             Statement stmt = conn.createStatement()) {
-            Random rand = new Random();
-            for (int i = 1; i <= n; i++) {
-                String user = "user" + i;
-                String pass = "pass" + (rand.nextInt(9000) + 1000);
-                stmt.executeUpdate("INSERT INTO utenti (username, password) VALUES ('" + user + "', '" + pass + "')");
-            }
-            System.out.println(n + " utenti random inseriti!");
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
 
     public static boolean checkLogin(String username, String password) {
         String sql = "SELECT * FROM utenti WHERE username = ? AND password = ?";
@@ -42,13 +27,20 @@ public class DatabaseHelper {
         }
     }
 
-    public static boolean insertUser(String username, String password, String zona) {
-        String sql = "INSERT INTO utenti (username, password, zona) VALUES (?, ?, ?)";
+    public static boolean insertUser(String username, String password, String zona, String nome, String cognome, java.sql.Date dataNascita, String telefono, String ruolo, String piedePreferito, String email) {
+        String sql = "INSERT INTO utenti (username, password, zona, nome, cognome, data_nascita, telefono, ruolo, piede_preferito, email) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
             pstmt.setString(2, password);
             pstmt.setString(3, zona);
+            pstmt.setString(4, nome);
+            pstmt.setString(5, cognome);
+            pstmt.setDate(6, dataNascita);
+            pstmt.setString(7, telefono);
+            pstmt.setString(8, ruolo);
+            pstmt.setString(9, piedePreferito);
+            pstmt.setString(10, email);
             pstmt.executeUpdate();
             return true;
         } catch (SQLException e) {
@@ -88,10 +80,10 @@ public class DatabaseHelper {
     }
 
     // Metodo per inserire una nuova partita
-    public static boolean insertPartita(Partita partita) {
+    public static int insertPartita(Partita partita) {
         String sql = "INSERT INTO partite (zona, num_giocatori, durata, orario, luogo, prezzo_per_giocatore, creatore_id) VALUES (?, ?, ?, ?, ?, ?, ?)";
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+             PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
             pstmt.setString(1, partita.getZona());
             pstmt.setInt(2, partita.getNumGiocatori());
             pstmt.setInt(3, partita.getDurata());
@@ -99,11 +91,20 @@ public class DatabaseHelper {
             pstmt.setString(5, partita.getLuogo());
             pstmt.setBigDecimal(6, partita.getPrezzoPerGiocatore());
             pstmt.setInt(7, partita.getCreatoreId());
-            pstmt.executeUpdate();
-            return true;
+            int affectedRows = pstmt.executeUpdate();
+            if (affectedRows == 0) {
+                return -1;
+            }
+            try (ResultSet generatedKeys = pstmt.getGeneratedKeys()) {
+                if (generatedKeys.next()) {
+                    return generatedKeys.getInt(1);
+                } else {
+                    return -1;
+                }
+            }
         } catch (SQLException e) {
             e.printStackTrace();
-            return false;
+            return -1;
         }
     }
 
@@ -286,4 +287,57 @@ public class DatabaseHelper {
         }
     }
 
+    public static void deleteUserByUsername(String username) {
+        String sql = "DELETE FROM utenti WHERE username = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    public static class User {
+        public String username, nome, cognome, telefono, ruolo, piedePreferito, zona, email;
+        public java.sql.Date dataNascita, dataIscrizione;
+        public User(String username, String nome, String cognome, java.sql.Date dataNascita, String telefono, String ruolo, String piedePreferito, String zona, String email, java.sql.Date dataIscrizione) {
+            this.username = username;
+            this.nome = nome;
+            this.cognome = cognome;
+            this.dataNascita = dataNascita;
+            this.telefono = telefono;
+            this.ruolo = ruolo;
+            this.piedePreferito = piedePreferito;
+            this.zona = zona;
+            this.email = email;
+            this.dataIscrizione = dataIscrizione;
+        }
+    }
+
+    public static User getUserByUsername(String username) {
+        String sql = "SELECT username, nome, cognome, data_nascita, telefono, ruolo, piede_preferito, zona, email, data_iscrizione FROM utenti WHERE username = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                return new User(
+                        rs.getString("username"),
+                        rs.getString("nome"),
+                        rs.getString("cognome"),
+                        rs.getDate("data_nascita"),
+                        rs.getString("telefono"),
+                        rs.getString("ruolo"),
+                        rs.getString("piede_preferito"),
+                        rs.getString("zona"),
+                        rs.getString("email"),
+                        rs.getDate("data_iscrizione")
+                );
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return null;
+    }
 }

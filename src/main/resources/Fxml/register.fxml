@@ -2,32 +2,55 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 <GridPane xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="10" vgap="10" fx:controller="Controller.RegisterController"
-          minWidth="0" minHeight="0" maxWidth="-1" maxHeight="-1" prefWidth="-1" prefHeight="-1"
-          style="-fx-background-color: linear-gradient(to bottom right, #232526, #414345); -fx-background-radius: 20; -fx-padding: 40; -fx-effect: dropshadow(gaussian, #00000088, 20, 0.2, 0, 4);">
+          minWidth="600" minHeight="600" maxWidth="600" maxHeight="600" prefWidth="600" prefHeight="600"
+          style="-fx-background-color: linear-gradient(to bottom right, #232526, #414345); -fx-padding: 40; -fx-effect: dropshadow(gaussian, #00000088, 20, 0.2, 0, 4); -fx-border-width: 0; -fx-border-color: transparent;">
     <columnConstraints>
         <ColumnConstraints percentWidth="40" hgrow="ALWAYS" />
         <ColumnConstraints percentWidth="60" hgrow="ALWAYS" />
     </columnConstraints>
     <rowConstraints>
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Titolo -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Nome -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Cognome -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Data di nascita -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Email -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Telefono -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Ruolo -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Piede preferito -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Username -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Password -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Conferma Password -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Zona -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Registrati -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Messaggio -->
+        <RowConstraints percentHeight="8" vgrow="ALWAYS" /> <!-- Torna al Login -->
     </rowConstraints>
     <Label text="Registrazione" GridPane.columnSpan="2" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #ff512f; -fx-effect: dropshadow(gaussian, #00000088, 8, 0.2, 0, 2);" GridPane.vgrow="ALWAYS" />
-    <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
-    <TextField fx:id="usernameField" promptText="Scegli username" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
-    <Label text="Password:" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
-    <PasswordField fx:id="passwordField" promptText="Scegli password" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
-    <Label text="Conferma Password:" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
-    <PasswordField fx:id="confirmPasswordField" promptText="Ripeti password" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
-    <Label text="Zona preferita:" GridPane.rowIndex="4" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
-    <ComboBox fx:id="zonaComboBox" promptText="Seleziona zona" GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS"/>
-    <Button text="Registrati" fx:id="registerButton" onAction="#handleRegister" GridPane.rowIndex="5" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
+    <Label text="Nome:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <TextField fx:id="nomeField" promptText="Inserisci nome" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Cognome:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <TextField fx:id="cognomeField" promptText="Inserisci cognome" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Data di nascita:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <DatePicker fx:id="dataNascitaPicker" promptText="Seleziona data" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" styleClass="date-picker" />
+    <Label text="Email:" GridPane.rowIndex="4" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <TextField fx:id="emailField" promptText="Inserisci email" GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Telefono:" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <TextField fx:id="telefonoField" promptText="Inserisci numero di telefono" GridPane.rowIndex="5" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Ruolo:" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <ComboBox fx:id="ruoloComboBox" promptText="Seleziona ruolo" GridPane.rowIndex="6" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Piede preferito:" GridPane.rowIndex="7" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <ComboBox fx:id="piedeComboBox" promptText="Seleziona piede" GridPane.rowIndex="7" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Username:" GridPane.rowIndex="8" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <TextField fx:id="usernameField" promptText="Scegli username" GridPane.rowIndex="8" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Password:" GridPane.rowIndex="9" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <PasswordField fx:id="passwordField" promptText="Scegli password" GridPane.rowIndex="9" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Conferma Password:" GridPane.rowIndex="10" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <PasswordField fx:id="confirmPasswordField" promptText="Ripeti password" GridPane.rowIndex="10" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
+    <Label text="Zona preferita:" GridPane.rowIndex="11" GridPane.columnIndex="0" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
+    <ComboBox fx:id="zonaComboBox" promptText="Seleziona zona" GridPane.rowIndex="11" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS"/>
+    <Button text="Registrati" fx:id="registerButton" onAction="#handleRegister" GridPane.rowIndex="12" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
             style="-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand; margin-top: 10px;" />
-    <Button text="Torna al Login" fx:id="backToLoginButton" onAction="#goToLogin" GridPane.rowIndex="7" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
+    <Label fx:id="registerMessage" text="" GridPane.columnSpan="2" GridPane.rowIndex="13" GridPane.columnIndex="0" style="-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-alignment: center;" />
+    <Button text="Torna al Login" fx:id="backToLoginButton" onAction="#goToLogin" GridPane.rowIndex="14" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
             style="-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c); -fx-background-radius: 10; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand; margin-top: 10px;" />
-    <Label fx:id="registerMessage" text="" GridPane.columnSpan="2" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-alignment: center;" />
 </GridPane>

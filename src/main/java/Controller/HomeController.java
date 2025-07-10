@@ -46,7 +46,7 @@ public class HomeController implements Initializable {
     private VBox partiteContainer;
 
     @FXML
-    private Button refreshButton;
+    private Button refreshButton; // Pulsante di refresh accanto a 'Partite nella zona'
 
     @FXML
     void showprofile(ActionEvent event) {
@@ -147,10 +147,14 @@ public class HomeController implements Initializable {
         if (partite.isEmpty()) {
             // Se non ci sono partite, mostra un messaggio
             partiteContainer.getChildren().clear(); // Rimuovi il loading
+            VBox noPartiteBox = new VBox();
+            noPartiteBox.setAlignment(javafx.geometry.Pos.TOP_CENTER);
+            noPartiteBox.setFillWidth(true);
             Label noPartiteLabel = new Label("Nessuna partita disponibile nella tua zona");
-            noPartiteLabel.setStyle("-fx-text-fill: white; -fx-font-size: 12px; -fx-alignment: center;");
+            noPartiteLabel.setStyle("-fx-text-fill: white; -fx-font-size: 12px;");
             noPartiteLabel.setWrapText(true);
-            partiteContainer.getChildren().add(noPartiteLabel);
+            noPartiteBox.getChildren().add(noPartiteLabel);
+            partiteContainer.getChildren().add(noPartiteBox);
             System.out.println("Nessuna partita disponibile");
         } else {
             // Mostra le partite (caricamento asincrono per non bloccare l'UI)
@@ -240,7 +244,8 @@ public class HomeController implements Initializable {
         rightContent.setAlignment(javafx.geometry.Pos.CENTER_RIGHT);
 
         // Contatore prenotazioni
-        Label prenotazioniLabel = new Label("📋 " + partita.getNumPrenotazioni() + " prenotati");
+        int numPrenotazioniDB = DatabaseHelper.getNumPrenotazioni(partita.getId());
+        Label prenotazioniLabel = new Label("📋 " + numPrenotazioniDB + " prenotati");
         prenotazioniLabel.setStyle("-fx-text-fill: #00c3ff; -fx-font-weight: bold; -fx-font-size: 11px;");
 
         // Bottone Prenotati
@@ -317,8 +322,8 @@ public class HomeController implements Initializable {
                         "-fx-background-radius: 8; -fx-text-fill: #232526; -fx-font-weight: bold; " +
                         "-fx-font-size: 12px; -fx-cursor: hand;");
 
-                // Aggiorna il contatore
-                int newCount = partita.getNumPrenotazioni() - 1;
+                // Aggiorna il contatore dal database
+                int newCount = DatabaseHelper.getNumPrenotazioni(partita.getId());
                 partita.setNumPrenotazioni(newCount);
                 prenotazioniLabel.setText("📋 " + newCount + " prenotati");
 
@@ -334,8 +339,8 @@ public class HomeController implements Initializable {
                         "-fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; " +
                         "-fx-font-size: 12px; -fx-cursor: hand;");
 
-                // Aggiorna il contatore
-                int newCount = partita.getNumPrenotazioni() + 1;
+                // Aggiorna il contatore dal database
+                int newCount = DatabaseHelper.getNumPrenotazioni(partita.getId());
                 partita.setNumPrenotazioni(newCount);
                 prenotazioniLabel.setText("📋 " + newCount + " prenotati");
 

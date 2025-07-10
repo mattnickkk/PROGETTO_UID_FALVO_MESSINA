@@ -26,7 +26,11 @@ public class LoginController {
 
     @FXML
     private void initialize() {
-        // Eventuale inizializzazione
+        // Forza la finestra a 350x350 e non resizable se siamo nella schermata di login
+        javafx.application.Platform.runLater(() -> {
+            Stage stage = (Stage) usernameField.getScene().getWindow();
+            forceLoginStageSize(stage);
+        });
     }
 
     @FXML
@@ -40,11 +44,9 @@ public class LoginController {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/home.fxml"));
                 Parent root = loader.load();
                 Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-                // Imposta le dimensioni iniziali
+                stage.setResizable(true); // Home resizable
                 stage.setWidth(800);
                 stage.setHeight(600);
-
                 stage.setScene(new Scene(root));
             } catch (Exception e) {
                 e.printStackTrace();
@@ -60,9 +62,18 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/Fxml/register.fxml"));
             Parent root = loader.load();
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.setWidth(800);
+            stage.setHeight(600);
+            stage.setResizable(false); // Register non resizable
             stage.setScene(new Scene(root));
         } catch (Exception e) {
             e.printStackTrace();
         }
+    }
+
+    public static void forceLoginStageSize(Stage stage) {
+        stage.setWidth(350);
+        stage.setHeight(350);
+        stage.setResizable(false);
     }
 }

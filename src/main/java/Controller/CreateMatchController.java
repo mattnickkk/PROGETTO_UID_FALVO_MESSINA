@@ -90,8 +90,10 @@ public class CreateMatchController {
             // Crea l'oggetto Partita
             Partita partita = new Partita(zona, numGiocatori, durata, orario, luogo, prezzo, creatoreId);
 
-            // Inserisci la partita nel database
-            if (DatabaseHelper.insertPartita(partita)) {
+            // Inserisci la partita nel database e prenota automaticamente il creatore
+            int partitaId = DatabaseHelper.insertPartita(partita);
+            if (partitaId > 0) {
+                DatabaseHelper.addPrenotazione(creatoreId, partitaId);
                 // Pulisci le partite scadute prima di mostrare il messaggio di successo
                 int partiteEliminate = DatabaseHelper.cleanExpiredPartite();
                 if (partiteEliminate > 0) {
