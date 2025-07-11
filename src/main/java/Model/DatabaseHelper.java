@@ -415,4 +415,62 @@ public class DatabaseHelper {
             e.printStackTrace();
         }
     }
+
+    // Restituisce la classifica globale (tutti gli utenti ordinati per partite giocate)
+    public static List<User> getGlobalLeaderboard() {
+        List<User> leaderboard = new ArrayList<>();
+        String sql = "SELECT username, nome, cognome, data_nascita, telefono, ruolo, piede_preferito, zona, email, data_iscrizione, partite_giocate FROM utenti ORDER BY partite_giocate DESC, username ASC";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql);
+             ResultSet rs = pstmt.executeQuery()) {
+            while (rs.next()) {
+                leaderboard.add(new User(
+                        rs.getString("username"),
+                        rs.getString("nome"),
+                        rs.getString("cognome"),
+                        rs.getDate("data_nascita"),
+                        rs.getString("telefono"),
+                        rs.getString("ruolo"),
+                        rs.getString("piede_preferito"),
+                        rs.getString("zona"),
+                        rs.getString("email"),
+                        rs.getDate("data_iscrizione"),
+                        rs.getInt("partite_giocate")
+                ));
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return leaderboard;
+    }
+
+    // Restituisce la classifica locale per una zona
+    public static List<User> getLocalLeaderboard(String zona) {
+        List<User> leaderboard = new ArrayList<>();
+        String sql = "SELECT username, nome, cognome, data_nascita, telefono, ruolo, piede_preferito, zona, email, data_iscrizione, partite_giocate FROM utenti WHERE zona = ? ORDER BY partite_giocate DESC, username ASC";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, zona);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    leaderboard.add(new User(
+                            rs.getString("username"),
+                            rs.getString("nome"),
+                            rs.getString("cognome"),
+                            rs.getDate("data_nascita"),
+                            rs.getString("telefono"),
+                            rs.getString("ruolo"),
+                            rs.getString("piede_preferito"),
+                            rs.getString("zona"),
+                            rs.getString("email"),
+                            rs.getDate("data_iscrizione"),
+                            rs.getInt("partite_giocate")
+                    ));
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return leaderboard;
+    }
 }

@@ -16,12 +16,13 @@
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.shape.Circle?>
+<?import javafx.scene.control.ScrollPane?>
 
-<AnchorPane fx:id="baseProfilo" styleClass="paneprofilo" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.ProfileController">
+<AnchorPane fx:id="baseProfilo" styleClass="paneprofilo" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.ProfileController" minWidth="900" minHeight="600">
    <children>
 
       <!-- Top bar con logo e scritta -->
-      <HBox spacing="10" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0" HBox.hgrow="ALWAYS" fillHeight="true">
+      <HBox spacing="10" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="20.0" HBox.hgrow="ALWAYS">
          <children>
             <ImageView fitHeight="40.0" fitWidth="40.0" preserveRatio="true">
                <image>
@@ -45,93 +46,94 @@
       </HBox>
 
       <!-- Contenuto centrale -->
-      <VBox fx:id="contenutoCentrale" alignment="TOP_CENTER" spacing="20" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="80.0" VBox.vgrow="ALWAYS" fillWidth="true">
+      <VBox fx:id="contenutoCentrale" alignment="TOP_CENTER" spacing="20" AnchorPane.bottomAnchor="60.0" AnchorPane.leftAnchor="20.0" AnchorPane.rightAnchor="20.0" AnchorPane.topAnchor="80.0" VBox.vgrow="ALWAYS">
          <children>
             <Label fx:id="benvenutoLabel" text="Benvenuto, {NOME UTENTE}" textFill="WHITE">
                <font>
                   <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-
-            <HBox fx:id="hboxCentrale" alignment="CENTER" spacing="20" VBox.vgrow="ALWAYS">
-               <children>
-
-                  <!-- Pannello anagrafico -->
-                  <VBox alignment="TOP_LEFT" styleClass="riquadro" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" prefWidth="600">
-                     <VBox fx:id="boxAnagrafica" alignment="TOP_LEFT" prefHeight="260" spacing="24" styleClass="card-anagrafica" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" prefWidth="600">
-                        <padding>
-                           <Insets top="24" right="32" bottom="24" left="32"/>
-                        </padding>
-                        <HBox alignment="TOP_LEFT" spacing="32" HBox.hgrow="ALWAYS">
-                           <ImageView fx:id="profileImageView" fitHeight="80" fitWidth="80" pickOnBounds="true" preserveRatio="true" styleClass="profile-image-round" />
-                           <VBox alignment="CENTER_LEFT" spacing="12" VBox.vgrow="ALWAYS">
-                              <Label fx:id="nomeCognomeLabel" text="Nome Cognome" styleClass="anagrafica-nome" maxWidth="Infinity" wrapText="true" VBox.vgrow="ALWAYS"/>
+            <ScrollPane fitToWidth="true" fitToHeight="true" VBox.vgrow="ALWAYS" styleClass="scrollpane-profile">
+               <content>
+                  <HBox fx:id="hboxCentrale" alignment="CENTER" spacing="20" VBox.vgrow="ALWAYS">
+                     <children>
+                        <!-- Pannello anagrafico -->
+                        <VBox alignment="TOP_LEFT" styleClass="riquadro" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" prefWidth="600">
+                           <VBox fx:id="boxAnagrafica" alignment="TOP_LEFT" prefHeight="260" spacing="24" styleClass="card-anagrafica" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" prefWidth="600">
+                              <padding>
+                                 <Insets top="24" right="32" bottom="24" left="32"/>
+                              </padding>
+                              <HBox alignment="TOP_LEFT" spacing="32" HBox.hgrow="ALWAYS">
+                                 <ImageView fx:id="profileImageView" fitHeight="80" fitWidth="80" pickOnBounds="true" preserveRatio="true" styleClass="profile-image-round" />
+                                 <VBox alignment="CENTER_LEFT" spacing="12" VBox.vgrow="ALWAYS">
+                                    <Label fx:id="nomeCognomeLabel" text="Nome Cognome" styleClass="anagrafica-nome" wrapText="true" VBox.vgrow="ALWAYS"/>
+                                 </VBox>
+                              </HBox>
+                              <GridPane fx:id="gridAnagrafica" alignment="CENTER_LEFT" hgap="32" vgap="18" VBox.vgrow="ALWAYS">
+                                 <columnConstraints>
+                                    <ColumnConstraints halignment="LEFT" minWidth="140" prefWidth="180"/>
+                                    <ColumnConstraints halignment="LEFT" hgrow="ALWAYS"/>
+                                 </columnConstraints>
+                                 <rowConstraints>
+                                    <RowConstraints vgrow="ALWAYS"/>
+                                    <RowConstraints vgrow="ALWAYS"/>
+                                    <RowConstraints vgrow="ALWAYS"/>
+                                    <RowConstraints vgrow="ALWAYS"/>
+                                    <RowConstraints vgrow="ALWAYS"/>
+                                    <RowConstraints vgrow="ALWAYS"/>
+                                    <RowConstraints vgrow="ALWAYS"/>
+                                 </rowConstraints>
+                                 <Label text="Email:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
+                                 <Label fx:id="emailLabel" text="" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="anagrafica-valore" wrapText="true" />
+                                 <Label text="Data di iscrizione:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
+                                 <Label fx:id="dataIscrizioneLabel" text="" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="anagrafica-valore" wrapText="true" />
+                                 <Label text="Telefono:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
+                                 <Label fx:id="telefonoLabel" text="" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="anagrafica-valore" wrapText="true" />
+                                 <Label text="Data di nascita:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
+                                 <Label fx:id="dataNascitaLabel" text="" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="anagrafica-valore" wrapText="true" />
+                                 <Label text="Ruolo:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
+                                 <Label fx:id="ruoloLabel" text="" GridPane.rowIndex="4" GridPane.columnIndex="1" styleClass="anagrafica-valore" wrapText="true" />
+                                 <Label text="Piede preferito:" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
+                                 <Label fx:id="piedeLabel" text="" GridPane.rowIndex="5" GridPane.columnIndex="1" styleClass="anagrafica-valore" wrapText="true" />
+                                 <Label text="Zona di gioco:" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
+                                 <Label fx:id="zonaLabel" text="" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="anagrafica-valore" wrapText="true" />
+                              </GridPane>
+                              <Button fx:id="deleteAccountButton" text="Elimina Account" style="-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-background-radius: 16; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 1.1em; -fx-cursor: hand; -fx-padding: 10 0 10 0; -fx-margin-top: 18px;" VBox.vgrow="NEVER" />
                            </VBox>
-                        </HBox>
-                        <GridPane fx:id="gridAnagrafica" alignment="CENTER_LEFT" hgap="32" vgap="18" VBox.vgrow="ALWAYS">
-                           <columnConstraints>
-                              <ColumnConstraints halignment="LEFT" minWidth="140" prefWidth="180"/>
-                              <ColumnConstraints halignment="LEFT" hgrow="ALWAYS"/>
-                           </columnConstraints>
-                           <rowConstraints>
-                              <RowConstraints vgrow="ALWAYS"/>
-                              <RowConstraints vgrow="ALWAYS"/>
-                              <RowConstraints vgrow="ALWAYS"/>
-                              <RowConstraints vgrow="ALWAYS"/>
-                              <RowConstraints vgrow="ALWAYS"/>
-                              <RowConstraints vgrow="ALWAYS"/>
-                              <RowConstraints vgrow="ALWAYS"/>
-                           </rowConstraints>
-                           <Label text="Email:" GridPane.rowIndex="0" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
-                           <Label fx:id="emailLabel" text="" GridPane.rowIndex="0" GridPane.columnIndex="1" styleClass="anagrafica-valore" maxWidth="Infinity" minHeight="0" wrapText="true" />
-                           <Label text="Data di iscrizione:" GridPane.rowIndex="1" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
-                           <Label fx:id="dataIscrizioneLabel" text="" GridPane.rowIndex="1" GridPane.columnIndex="1" styleClass="anagrafica-valore" maxWidth="Infinity" minHeight="0" wrapText="true" />
-                           <Label text="Telefono:" GridPane.rowIndex="2" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
-                           <Label fx:id="telefonoLabel" text="" GridPane.rowIndex="2" GridPane.columnIndex="1" styleClass="anagrafica-valore" maxWidth="Infinity" minHeight="0" wrapText="true" />
-                           <Label text="Data di nascita:" GridPane.rowIndex="3" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
-                           <Label fx:id="dataNascitaLabel" text="" GridPane.rowIndex="3" GridPane.columnIndex="1" styleClass="anagrafica-valore" maxWidth="Infinity" minHeight="0" wrapText="true" />
-                           <Label text="Ruolo:" GridPane.rowIndex="4" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
-                           <Label fx:id="ruoloLabel" text="" GridPane.rowIndex="4" GridPane.columnIndex="1" styleClass="anagrafica-valore" maxWidth="Infinity" minHeight="0" wrapText="true" />
-                           <Label text="Piede preferito:" GridPane.rowIndex="5" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
-                           <Label fx:id="piedeLabel" text="" GridPane.rowIndex="5" GridPane.columnIndex="1" styleClass="anagrafica-valore" maxWidth="Infinity" minHeight="0" wrapText="true" />
-                           <Label text="Zona di gioco:" GridPane.rowIndex="6" GridPane.columnIndex="0" styleClass="anagrafica-titolo" />
-                           <Label fx:id="zonaLabel" text="" GridPane.rowIndex="6" GridPane.columnIndex="1" styleClass="anagrafica-valore" maxWidth="Infinity" minHeight="0" wrapText="true" />
-                        </GridPane>
-                        <Button fx:id="deleteAccountButton" text="Elimina Account" style="-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-background-radius: 16; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 1.1em; -fx-cursor: hand; -fx-padding: 10 0 10 0; -fx-margin-top: 18px;" VBox.vgrow="NEVER" />
-                     </VBox>
-                  </VBox>
-
-                  <!-- Colonna di destra -->
-                  <VBox fx:id="colonnaDestra" spacing="10" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" prefWidth="400">
-                     <!-- Card di sfondo per il livello -->
-                     <VBox alignment="CENTER" styleClass="riquadro" HBox.hgrow="ALWAYS" VBox.vgrow="NEVER" prefWidth="400">
-                        <VBox fx:id="boxLivello" alignment="CENTER" prefHeight="120" spacing="10" styleClass="livello-modern" VBox.vgrow="ALWAYS">
-                           <HBox alignment="CENTER_LEFT" spacing="8" styleClass="livello-header">
-                              <Label text="PROSSIMO LIVELLO" styleClass="livello-titolo" />
-                              <Label fx:id="prossimoLivelloLabel" text="2" styleClass="livello-numero-evidenza" />
-                              <Region HBox.hgrow="ALWAYS" />
-                              <Label fx:id="partiteGiocateLabel" text="0" styleClass="livello-partite-giocate" />
-                              <Label text="/" styleClass="livello-slash" />
-                              <Label fx:id="sogliaLivelloLabel" text="10" styleClass="livello-soglia" />
-                           </HBox>
-                           <HBox fx:id="progressSegmentsBox" alignment="CENTER_LEFT" spacing="3" prefHeight="8" minHeight="8" maxHeight="8" />
-                           <HBox alignment="CENTER_LEFT" spacing="8">
-                              <Label fx:id="partiteMancantiLabel" text="-10 partite al prossimo livello 🚀" styleClass="livello-partite-mancanti-bar" />
-                              <Region HBox.hgrow="ALWAYS" />
-                              <Label fx:id="livelloCorrenteLabel" text="Livello Corrente: 1" styleClass="livello-corrente-label" />
-                           </HBox>
                         </VBox>
-                     </VBox>
-                     <!-- Pannello statistiche -->
-                     <VBox fx:id="boxStatistiche" alignment="CENTER" spacing="10" styleClass="riquadro" VBox.vgrow="ALWAYS">
-                        <Label text="Statistiche giocatore" textFill="WHITE" />
-                     </VBox>
-                  </VBox>
-               </children>
-            </HBox>
+                        <!-- Colonna di destra -->
+                        <VBox fx:id="colonnaDestra" spacing="10" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" prefWidth="400">
+                           <!-- Card di sfondo per il livello -->
+                           <VBox alignment="CENTER" styleClass="riquadro" HBox.hgrow="ALWAYS" VBox.vgrow="NEVER" prefWidth="400">
+                              <VBox fx:id="boxLivello" alignment="CENTER" prefHeight="120" spacing="10" styleClass="livello-modern" VBox.vgrow="ALWAYS">
+                                 <HBox alignment="CENTER_LEFT" spacing="8" styleClass="livello-header">
+                                    <Label text="PROSSIMO LIVELLO" styleClass="livello-titolo" />
+                                    <Label fx:id="prossimoLivelloLabel" text="2" styleClass="livello-numero-evidenza" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="partiteGiocateLabel" text="0" styleClass="livello-partite-giocate" />
+                                    <Label text="/" styleClass="livello-slash" />
+                                    <Label fx:id="sogliaLivelloLabel" text="10" styleClass="livello-soglia" />
+                                 </HBox>
+                                 <HBox fx:id="progressSegmentsBox" alignment="CENTER_LEFT" spacing="3" prefHeight="8" />
+                                 <HBox alignment="CENTER_LEFT" spacing="8">
+                                    <Label fx:id="partiteMancantiLabel" text="5" styleClass="livello-partite-mancanti-bar" />
+                                    <Region HBox.hgrow="ALWAYS" />
+                                    <Label fx:id="livelloCorrenteLabel" text="Livello Corrente: 1" styleClass="livello-corrente-label" />
+                                 </HBox>
+                              </VBox>
+                           </VBox>
+                           <!-- Pannello statistiche -->
+                           <VBox fx:id="boxStatistiche" alignment="TOP_LEFT" spacing="10" styleClass="riquadro" VBox.vgrow="ALWAYS">
+                              <Label text="Statistiche giocatore" textFill="WHITE" />
+                           </VBox>
+                        </VBox>
+                     </children>
+                  </HBox>
+               </content>
+            </ScrollPane>
          </children>
       </VBox>
-      <HBox alignment="CENTER" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" HBox.hgrow="ALWAYS" fillHeight="true">
+      <HBox alignment="CENTER" spacing="0" style="-fx-background-color: #343434;" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" HBox.hgrow="ALWAYS">
          <children>
             <Region HBox.hgrow="ALWAYS" />
             <Button fx:id="buttonhome" onAction="#showhome" style="-fx-background-color: transparent; -fx-cursor: hand;">

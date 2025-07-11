@@ -85,6 +85,8 @@ public class ProfileController implements Initializable {
     private HBox progressSegmentsBox;
     @FXML
     private Label livelloCorrenteLabel;
+    @FXML
+    private VBox boxStatistiche;
 
 
     @FXML
@@ -110,12 +112,12 @@ public class ProfileController implements Initializable {
 
     public void showCreateMatch(ActionEvent actionEvent) {
         try {
-            AnchorPane createMatchPane = FXMLLoader.load(getClass().getResource("/Fxml/create-match.fxml"));
-
-            // Bind della dimensione alla root corrente (base)
-            createMatchPane.prefWidthProperty().bind(baseProfilo.widthProperty());
-            createMatchPane.prefHeightProperty().bind(baseProfilo.heightProperty());
-
+            Parent createMatchPane = FXMLLoader.load(getClass().getResource("/Fxml/create-match.fxml"));
+            // Bind della dimensione alla root corrente (base) solo se possibile
+            if (createMatchPane instanceof javafx.scene.layout.Region) {
+                ((javafx.scene.layout.Region) createMatchPane).prefWidthProperty().bind(baseProfilo.widthProperty());
+                ((javafx.scene.layout.Region) createMatchPane).prefHeightProperty().bind(baseProfilo.heightProperty());
+            }
             baseProfilo.getChildren().setAll(createMatchPane);
         } catch (Exception e) {
             e.printStackTrace();
@@ -149,6 +151,12 @@ public class ProfileController implements Initializable {
         if (username != null && benvenutoLabel != null) {
             benvenutoLabel.setText("Benvenuto, " + username);
         }
+        // Imposta i vincoli minimi sulla finestra (Stage) appena la scena è pronta
+        javafx.application.Platform.runLater(() -> {
+            Stage stage = (Stage) baseProfilo.getScene().getWindow();
+            stage.setMinWidth(900);
+            stage.setMinHeight(625);
+        });
         // Popola dati anagrafici
         DatabaseHelper.User user = DatabaseHelper.getUserByUsername(username);
         if (user != null) {
@@ -166,9 +174,10 @@ public class ProfileController implements Initializable {
             if (prossimoLivelloLabel != null) prossimoLivelloLabel.setText(String.valueOf(info.livello + 1));
             if (partiteGiocateLabel != null) partiteGiocateLabel.setText(String.valueOf(info.partiteGiocateNelLivello));
             if (sogliaLivelloLabel != null) sogliaLivelloLabel.setText(String.valueOf(info.partiteNecessarieNelLivello));
-            if (partiteMancantiLabel != null) partiteMancantiLabel.setText("Partite mancanti al prossimo livello: " + info.partiteMancanti + " 🚀");
+            if (partiteMancantiLabel != null) partiteMancantiLabel.setText("Partite mancanti al prossimo livello: " + info.partiteMancanti);
             if (livelloCorrenteLabel != null) {
-                livelloCorrenteLabel.setText("Livello Corrente: " + info.livello + " ⭐️");
+                livelloCorrenteLabel.setText("Livello Corrente: " + info.livello);
+                livelloCorrenteLabel.setGraphic(null);
             }
             // Aggiorna barra segmentata custom
             if (progressSegmentsBox != null) {
@@ -186,6 +195,79 @@ public class ProfileController implements Initializable {
                     }
                     progressSegmentsBox.getChildren().add(rect);
                 }
+            }
+            // --- LEADERBOARD ---
+            if (boxStatistiche != null) {
+                boxStatistiche.getChildren().clear();
+                Label titolo = new Label("Classifica Partite Giocate - Top 10");
+                titolo.getStyleClass().add("leaderboard-title");
+                boxStatistiche.getChildren().add(titolo);
+
+                // Switch tra globale e locale
+                HBox switchBox = new HBox(10);
+                Button btnGlobale = new Button("Globale");
+                Button btnLocale = new Button("Zona: " + user.zona);
+                btnGlobale.getStyleClass().add("leaderboard-switch");
+                btnLocale.getStyleClass().add("leaderboard-switch");
+                switchBox.getChildren().addAll(btnGlobale, btnLocale);
+                boxStatistiche.getChildren().add(switchBox);
+
+                VBox leaderboardBox = new VBox(4);
+                leaderboardBox.getStyleClass().add("leaderboard-box");
+                leaderboardBox.setAlignment(javafx.geometry.Pos.TOP_LEFT);
+                boxStatistiche.getChildren().add(leaderboardBox);
+
+                // Funzione per popolare la leaderboard
+                Runnable aggiornaLeaderboard = () -> {
+                    leaderboardBox.getChildren().clear();
+                    java.util.List<DatabaseHelper.User> lista;
+                    boolean globale = btnGlobale.isDisable();
+                    if (globale) {
+                        lista = DatabaseHelper.getGlobalLeaderboard();
+                    } else {
+                        lista = DatabaseHelper.getLocalLeaderboard(user.zona);
+                    }
+                    int max = Math.min(10, lista.size());
+                    int posizioneUtente = -1;
+                    for (int i = 0; i < lista.size(); i++) {
+                        if (lista.get(i).username.equals(user.username)) {
+                            posizioneUtente = i;
+                            break;
+                        }
+                    }
+                    for (int i = 0; i < max; i++) {
+                        DatabaseHelper.User u = lista.get(i);
+                        Label l = new Label((i+1) + ". " + u.username + " - " + u.partiteGiocate + " partite");
+                        if (u.username.equals(user.username)) {
+                            l.getStyleClass().add("leaderboard-row-me");
+                        } else {
+                            l.getStyleClass().add("leaderboard-row");
+                        }
+                        leaderboardBox.getChildren().add(l);
+                    }
+                    if (posizioneUtente >= 10) {
+                        Label sep = new Label("...");
+                        sep.getStyleClass().add("leaderboard-sep");
+                        leaderboardBox.getChildren().add(sep);
+                        DatabaseHelper.User u = lista.get(posizioneUtente);
+                        Label l = new Label((posizioneUtente+1) + ". " + u.username + " - " + u.partiteGiocate + " partite");
+                        l.getStyleClass().add("leaderboard-row-me");
+                        leaderboardBox.getChildren().add(l);
+                    }
+                };
+                // Default: mostra globale
+                btnGlobale.setDisable(true);
+                btnGlobale.setOnAction(e -> {
+                    btnGlobale.setDisable(true);
+                    btnLocale.setDisable(false);
+                    aggiornaLeaderboard.run();
+                });
+                btnLocale.setOnAction(e -> {
+                    btnGlobale.setDisable(false);
+                    btnLocale.setDisable(true);
+                    aggiornaLeaderboard.run();
+                });
+                aggiornaLeaderboard.run();
             }
         }
         hboxCentrale.widthProperty().addListener((obs, oldVal, newVal) -> {
