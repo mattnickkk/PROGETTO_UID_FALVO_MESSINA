@@ -369,4 +369,39 @@ public class DatabaseHelper {
         }
         return null;
     }
+
+    public static List<Partita> getPartitePrenotateByUser(int userId) {
+        List<Partita> partite = new ArrayList<>();
+        String sql = "SELECT p.*, u.username as creatore_username, (SELECT COUNT(*) FROM prenotazioni WHERE partita_id = p.id) as num_prenotazioni " +
+                "FROM partite p " +
+                "JOIN prenotazioni pr ON pr.partita_id = p.id " +
+                "JOIN utenti u ON p.creatore_id = u.id " +
+                "WHERE pr.utente_id = ? AND p.orario > CURRENT_TIMESTAMP " +
+                "ORDER BY p.orario ASC";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, userId);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()) {
+                Partita partita = new Partita(
+                        rs.getInt("id"),
+                        rs.getString("zona"),
+                        rs.getInt("num_giocatori"),
+                        rs.getInt("durata"),
+                        rs.getObject("orario", LocalDateTime.class),
+                        rs.getString("luogo"),
+                        rs.getBigDecimal("prezzo_per_giocatore"),
+                        rs.getInt("creatore_id"),
+                        rs.getString("creatore_username")
+                );
+                int numPrenotazioni = rs.getInt("num_prenotazioni");
+                partita.setNumPrenotazioni(numPrenotazioni);
+                partite.add(partita);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return partite;
+    }
+
 }

@@ -26,6 +26,23 @@ import javafx.scene.control.Alert.AlertType;
 import java.util.List;
 import Model.Partita;
 import Model.DatabaseHelper;
+import javafx.scene.layout.GridPane;
+import javafx.scene.control.Label;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.RowConstraints;
+import javafx.scene.paint.Color;
+import javafx.geometry.Pos;
+import java.time.LocalDate;
+import java.time.YearMonth;
+import java.time.DayOfWeek;
+import java.time.format.TextStyle;
+import java.util.Locale;
+import javafx.beans.binding.Bindings;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import java.util.Map;
+import java.util.HashMap;
+import javafx.scene.layout.StackPane;
 
 public class HomeController implements Initializable {
 
@@ -47,6 +64,21 @@ public class HomeController implements Initializable {
 
     @FXML
     private Button refreshButton; // Pulsante di refresh accanto a 'Partite nella zona'
+
+    @FXML
+    private VBox calendarioContainer; // Da aggiungere in home.fxml come placeholder per il calendario
+
+    @FXML
+    private HBox mainCardsHBox;
+    @FXML
+    private VBox calendarioCard;
+    @FXML
+    private VBox partiteCard;
+
+    private LocalDate calendarioCurrentDate = LocalDate.now(); // Stato del mese visualizzato
+
+    // Mappa che associa LocalDate a lista di partite prenotate in quel giorno
+    private Map<LocalDate, List<Partita>> partitePrenotatePerGiorno = new HashMap<>();
 
     @FXML
     void showprofile(ActionEvent event) {
@@ -97,15 +129,83 @@ public class HomeController implements Initializable {
             homeUsernameLabel.setText(username);
         }
 
+        // Limita la larghezza delle due card a metà della schermata home
+        if (mainCardsHBox != null && calendarioCard != null && partiteCard != null) {
+            calendarioCard.maxWidthProperty().bind(mainCardsHBox.widthProperty().multiply(0.491));
+            partiteCard.maxWidthProperty().bind(mainCardsHBox.widthProperty().multiply(0.509));
+            VBox.setVgrow(mainCardsHBox, Priority.ALWAYS);
+            VBox.setVgrow(calendarioCard, Priority.ALWAYS);
+            VBox.setVgrow(partiteCard, Priority.ALWAYS);
+            // Rimuovo qualsiasi vincolo di maxHeight
+            calendarioCard.maxHeightProperty().unbind();
+            calendarioCard.setMaxHeight(Double.MAX_VALUE);
+            partiteCard.maxHeightProperty().unbind();
+            partiteCard.setMaxHeight(Double.MAX_VALUE);
+        }
+
         // Carica le partite della zona dell'utente
         loadPartiteInZona();
+
+        // Carica le partite prenotate dell'utente e popola la mappa
+        loadPartitePrenotatePerGiorno();
 
         // Aggiungi listener per il pulsante refresh se esiste
         if (refreshButton != null) {
             refreshButton.setOnAction(event -> handleRefresh());
         }
 
+        // Inizializza il calendario mensile responsive con header mese/anno e navigazione
+        if (calendarioContainer != null) {
+            renderCalendarioWithHeader();
+        }
+
         System.out.println("=== INIZIALIZZAZIONE COMPLETATA ===");
+    }
+
+    private void renderCalendarioWithHeader() {
+        calendarioContainer.getChildren().clear();
+        // Label mese/anno centrata senza limiti di larghezza
+        Label monthLabel = new Label(getMonthYearString(calendarioCurrentDate));
+        monthLabel.setStyle("-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: white;");
+        monthLabel.setAlignment(Pos.CENTER);
+        HBox monthBox = new HBox(monthLabel);
+        monthBox.setAlignment(Pos.CENTER);
+        monthBox.setStyle("-fx-padding: 0 0 10 0;");
+
+        // Header con bottoni più esterni
+        HBox header = new HBox();
+        header.setAlignment(Pos.CENTER);
+        header.setSpacing(0);
+        header.setStyle("-fx-padding: 0 0 10 0;");
+        Button prevBtn = new Button("◀");
+        Button nextBtn = new Button("▶");
+        prevBtn.setStyle("-fx-background-color: transparent; -fx-font-size: 16px; -fx-text-fill: #00c3ff; -fx-cursor: hand;");
+        nextBtn.setStyle("-fx-background-color: transparent; -fx-font-size: 16px; -fx-text-fill: #00c3ff; -fx-cursor: hand;");
+        Region leftSpacer = new Region();
+        Region rightSpacer = new Region();
+        HBox.setHgrow(leftSpacer, Priority.ALWAYS);
+        HBox.setHgrow(rightSpacer, Priority.ALWAYS);
+        header.getChildren().addAll(prevBtn, leftSpacer, monthLabel, rightSpacer, nextBtn);
+        // Azioni pulsanti
+        prevBtn.setOnAction(e -> {
+            calendarioCurrentDate = calendarioCurrentDate.minusMonths(1);
+            renderCalendarioWithHeader();
+        });
+        nextBtn.setOnAction(e -> {
+            calendarioCurrentDate = calendarioCurrentDate.plusMonths(1);
+            renderCalendarioWithHeader();
+        });
+        // Calendario vero e proprio
+        GridPane calendarGrid = createMonthlyCalendar(calendarioCurrentDate);
+        VBox.setVgrow(calendarGrid, Priority.ALWAYS);
+        // Prima la label mese/anno centrata, poi l'header con i bottoni più esterni, poi il calendario
+        calendarioContainer.getChildren().addAll(monthBox, header, calendarGrid);
+    }
+
+    private String getMonthYearString(LocalDate date) {
+        String nomeMese = date.getMonth().getDisplayName(TextStyle.FULL, Locale.ITALIAN);
+        nomeMese = nomeMese.substring(0, 1).toUpperCase() + nomeMese.substring(1); // Maiuscola iniziale
+        return nomeMese + " " + date.getYear();
     }
 
     @FXML
@@ -369,6 +469,194 @@ public class HomeController implements Initializable {
         pause.play();
     }
 
+    /**
+     * Crea un calendario mensile responsive per il mese di una data specifica.
+     * @param date Data di riferimento (mese/anno)
+     * @return GridPane con il calendario
+     */
+    private GridPane createMonthlyCalendar(LocalDate date) {
+        YearMonth yearMonth = YearMonth.of(date.getYear(), date.getMonth());
+        LocalDate firstOfMonth = yearMonth.atDay(1);
+        int daysInMonth = yearMonth.lengthOfMonth();
+        int firstDayOfWeek = firstOfMonth.getDayOfWeek().getValue(); // 1=Lunedì, 7=Domenica
+
+        GridPane calendarGrid = new GridPane();
+        calendarGrid.setGridLinesVisible(true);
+        calendarGrid.setStyle("-fx-background-color: transparent;");
+        calendarGrid.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+        calendarGrid.setPrefSize(0, 0);
+        calendarGrid.prefWidthProperty().bind(calendarioContainer.widthProperty());
+        calendarGrid.prefHeightProperty().bind(calendarioContainer.heightProperty());
+
+        // Colonne (7 giorni)
+        for (int i = 0; i < 7; i++) {
+            ColumnConstraints colConst = new ColumnConstraints();
+            colConst.setPercentWidth(100.0 / 7);
+            colConst.setHgrow(Priority.ALWAYS);
+            calendarGrid.getColumnConstraints().add(colConst);
+        }
+        // Righe (1 per i nomi dei giorni + max 6 settimane)
+        for (int i = 0; i < 7; i++) {
+            RowConstraints rowConst = new RowConstraints();
+            rowConst.setPercentHeight(100.0 / 7);
+            rowConst.setVgrow(Priority.ALWAYS);
+            calendarGrid.getRowConstraints().add(rowConst);
+        }
+        // Nomi dei giorni: LUN, MAR, ... DOM (Lunedì come primo giorno)
+        DayOfWeek[] daysOfWeek = DayOfWeek.values();
+        for (int i = 0; i < 7; i++) {
+            DayOfWeek day = daysOfWeek[(i + 0) % 7]; // 0=LUN, 6=DOM
+            String nomeGiorno = day.getDisplayName(java.time.format.TextStyle.SHORT, java.util.Locale.ITALIAN).toUpperCase();
+            // Prendi solo le prime 3 lettere
+            if (nomeGiorno.length() > 3) nomeGiorno = nomeGiorno.substring(0, 3);
+            Label dayLabel = new Label(nomeGiorno);
+            dayLabel.setStyle("-fx-font-weight: bold; -fx-text-fill: #00c3ff; -fx-alignment: center;");
+            dayLabel.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+            dayLabel.setPrefSize(0, 0);
+            dayLabel.setAlignment(Pos.CENTER);
+            GridPane.setFillWidth(dayLabel, true);
+            GridPane.setFillHeight(dayLabel, true);
+            calendarGrid.add(dayLabel, i, 0);
+        }
+        // Giorni del mese
+        int dayCounter = 1;
+        int firstCol = (firstDayOfWeek + 5) % 7; // 1(LUN)->0, 7(DOM)->6
+        boolean finished = false;
+        for (int row = 1; row <= 6; row++) {
+            for (int col = 0; col < 7; col++) {
+                if (row == 1 && col < firstCol) {
+                    // Celle vuote prima del primo giorno del mese
+                    Label emptyCell = new Label("");
+                    emptyCell.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+                    emptyCell.setMinWidth(28);
+                    emptyCell.setPrefWidth(32);
+                    emptyCell.setPrefSize(0, 0);
+                    GridPane.setFillWidth(emptyCell, true);
+                    GridPane.setFillHeight(emptyCell, true);
+                    calendarGrid.add(emptyCell, col, row);
+                } else if (dayCounter <= daysInMonth) {
+                    LocalDate giorno = LocalDate.of(date.getYear(), date.getMonth(), dayCounter);
+                    boolean hasPartite = partitePrenotatePerGiorno.containsKey(giorno);
+                    HBox dayBox = new HBox(4);
+                    dayBox.setAlignment(Pos.CENTER);
+                    dayBox.setMinWidth(32);
+                    dayBox.setPrefWidth(36);
+                    dayBox.setMinHeight(32);
+                    dayBox.setPrefHeight(36);
+                    Label dayCell = new Label(String.valueOf(dayCounter));
+                    dayCell.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+                    dayCell.setMinWidth(28);
+                    dayCell.setPrefWidth(32);
+                    dayCell.setPrefSize(0, 0);
+                    dayCell.setAlignment(Pos.CENTER);
+                    dayCell.setStyle("-fx-background-radius: 8; -fx-background-color: transparent; -fx-font-size: 15px; "+
+                            (hasPartite ? "-fx-text-fill: white;" : "-fx-text-fill:rgb(255, 255, 255);") );
+                    if (hasPartite) {
+                        ImageView soccerIcon = new ImageView(new Image(getClass().getResource("/Icons/soccerball512px.png").toExternalForm()));
+                        soccerIcon.setFitHeight(16);
+                        soccerIcon.setFitWidth(16);
+                        soccerIcon.setPreserveRatio(true);
+                        dayBox.getChildren().addAll(dayCell, soccerIcon);
+                        dayBox.setStyle("-fx-cursor: hand;");
+                        dayBox.setOnMouseClicked(e -> showPartitePrenotateDialog(giorno));
+                    } else {
+                        dayBox.getChildren().add(dayCell);
+                        dayBox.setDisable(false);
+                    }
+                    if (hasPartite && !(date.getDayOfMonth() == dayCounter && LocalDate.now().getMonth() == date.getMonth() && LocalDate.now().getYear() == date.getYear())) {
+                        // Sfondo azzurro trasparente per i giorni con partita prenotata (ma non il giorno corrente)
+                        dayBox.setStyle(dayBox.getStyle() + "-fx-background-color: rgba(0,195,255,0.18); -fx-background-radius: 8;");
+                    }
+                    // SOLO DOPO aver aggiunto i figli, applica lo sfondo blu al giorno corrente
+                    if (date.getDayOfMonth() == dayCounter && LocalDate.now().getMonth() == date.getMonth() && LocalDate.now().getYear() == date.getYear()) {
+                        dayBox.setStyle(dayBox.getStyle() + "-fx-background-color: #00c3ff; -fx-background-radius: 8; -fx-cursor: default;");
+                    }
+                    GridPane.setFillWidth(dayBox, true);
+                    GridPane.setFillHeight(dayBox, true);
+                    calendarGrid.add(dayBox, col, row);
+                    dayCounter++;
+                    if (dayCounter > daysInMonth) finished = true;
+                } else {
+                    // Celle vuote dopo l'ultimo giorno del mese
+                    Label emptyCell = new Label("");
+                    emptyCell.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);
+                    emptyCell.setMinWidth(28);
+                    emptyCell.setPrefWidth(32);
+                    emptyCell.setPrefSize(0, 0);
+                    GridPane.setFillWidth(emptyCell, true);
+                    GridPane.setFillHeight(emptyCell, true);
+                    calendarGrid.add(emptyCell, col, row);
+                }
+            }
+            if (finished) break;
+        }
+        return calendarGrid;
+    }
+
+    // Mostra un dialog moderno con le partite prenotate in quel giorno
+    private void showPartitePrenotateDialog(LocalDate giorno) {
+        List<Partita> partite = partitePrenotatePerGiorno.get(giorno);
+        if (partite == null || partite.isEmpty()) return;
+
+        javafx.stage.Stage dialogStage = new javafx.stage.Stage();
+        dialogStage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+        dialogStage.setResizable(false);
+        dialogStage.setTitle("Partite prenotate");
+
+        javafx.scene.layout.VBox root = new javafx.scene.layout.VBox(18);
+        root.setStyle("-fx-background-color: #181c22; -fx-background-radius: 32; -fx-padding: 32 32 24 32; -fx-border-color: transparent; -fx-border-width: 0;");
+        root.setAlignment(Pos.TOP_CENTER);
+
+        javafx.scene.control.Label title = new javafx.scene.control.Label("Partite prenotate il " + giorno.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
+        title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00c3ff; -fx-padding: 0 0 10 0;");
+        root.getChildren().add(title);
+
+        for (Partita p : partite) {
+            javafx.scene.layout.VBox partitaBox = new javafx.scene.layout.VBox(4);
+            partitaBox.setStyle("-fx-background-color: rgba(24,28,34,0.92); -fx-background-radius: 24; -fx-padding: 12 18 10 18; -fx-border-color: transparent; -fx-border-width: 0;");
+            partitaBox.setAlignment(Pos.TOP_LEFT);
+
+            javafx.scene.control.Label luogo = new javafx.scene.control.Label("\uD83C\uDFDF️  " + p.getLuogo());
+            luogo.setStyle("-fx-font-size: 15px; -fx-text-fill: #00c3ff; -fx-font-weight: bold;");
+            javafx.scene.control.Label orario = new javafx.scene.control.Label("\uD83D\uDD52  " + p.getOrario().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")));
+            orario.setStyle("-fx-font-size: 14px; -fx-text-fill: #fff;");
+            javafx.scene.control.Label zona = new javafx.scene.control.Label("\uD83D\uDCCD  " + p.getZona());
+            zona.setStyle("-fx-font-size: 14px; -fx-text-fill: #bbbbbb;");
+            partitaBox.getChildren().addAll(luogo, orario, zona);
+            root.getChildren().add(partitaBox);
+        }
+
+        javafx.scene.control.Button closeBtn = new javafx.scene.control.Button("Chiudi");
+        closeBtn.setStyle("-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c); -fx-background-radius: 8; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand; -fx-padding: 6 24 6 24; -fx-effect: dropshadow(gaussian, #00c3ff44, 4, 0.1, 0, 1);");
+        closeBtn.setOnAction(e -> dialogStage.close());
+        javafx.scene.layout.HBox btnBox = new javafx.scene.layout.HBox(closeBtn);
+        btnBox.setAlignment(Pos.CENTER);
+        btnBox.setPadding(new javafx.geometry.Insets(18,0,0,0));
+        root.getChildren().add(btnBox);
+
+        // Ottieni la dimensione della finestra del popup
+        double width = 420;
+        double height = 420;
+        root.setPrefSize(width, height);
+        root.setMinSize(width, height);
+        root.setMaxSize(width, height);
+
+        // Crea uno StackPane trasparente come root della scena
+        javafx.scene.layout.StackPane stackRoot = new javafx.scene.layout.StackPane();
+        stackRoot.setStyle("-fx-background-color: transparent;");
+        stackRoot.getChildren().add(root);
+        StackPane.setAlignment(root, Pos.CENTER);
+
+        javafx.scene.Scene scene = new javafx.scene.Scene(stackRoot, width, height);
+        scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
+        dialogStage.setScene(scene);
+        dialogStage.initStyle(javafx.stage.StageStyle.UNDECORATED);
+        dialogStage.setWidth(width);
+        dialogStage.setHeight(height);
+        dialogStage.centerOnScreen();
+        dialogStage.showAndWait();
+    }
+
     // Metodo per fermare il timer quando si chiude l'applicazione (non più necessario)
     public void stopCleanupTimer() {
         // Non più necessario con l'Event Scheduler di MySQL
@@ -388,4 +676,15 @@ public class HomeController implements Initializable {
         alert.showAndWait();
     }
 
+    private void loadPartitePrenotatePerGiorno() {
+        partitePrenotatePerGiorno.clear();
+        String username = UserSession.getUsername();
+        if (username == null) return;
+        int userId = DatabaseHelper.getUserId(username);
+        List<Partita> partitePrenotate = DatabaseHelper.getPartitePrenotateByUser(userId);
+        for (Partita partita : partitePrenotate) {
+            LocalDate giorno = partita.getOrario().toLocalDate();
+            partitePrenotatePerGiorno.computeIfAbsent(giorno, k -> new java.util.ArrayList<>()).add(partita);
+        }
+    }
 }
