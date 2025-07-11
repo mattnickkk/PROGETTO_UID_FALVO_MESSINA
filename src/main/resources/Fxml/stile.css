@@ -39,7 +39,7 @@
 }
 
 .login-btn {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #00c3ff 0%, #ffff1c 100%);
+    -fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c);
     -fx-background-radius: 10;
     -fx-text-fill: #232526;
     -fx-font-weight: bold;
@@ -48,7 +48,7 @@
     -fx-effect: dropshadow(gaussian, #00000044, 4, 0.2, 0, 2);
 }
 .login-btn:hover {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #ffff1c 0%, #00c3ff 100%);
+    -fx-background-color: linear-gradient(to right, #ffff1c, #00c3ff);
     -fx-background-radius: 10;
     -fx-text-fill: #232526;
     -fx-font-weight: bold;
@@ -94,7 +94,7 @@
     -fx-font-weight: bold;
 }
 .profile-delete-btn, #deleteAccountButton {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #ff512f 0%, #dd2476 100%);
+    -fx-background-color: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
     -fx-background-radius: 22px;
     -fx-text-fill: white;
     -fx-font-weight: bold;
@@ -109,13 +109,13 @@
     -fx-shadow-highlight-color: #fff;
 }
 .profile-delete-btn:hover, #deleteAccountButton:hover {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #ff512f 0%, #ff6a00 100%);
+    -fx-background-color: linear-gradient(90deg, #ff512f 0%, #ff6a00 100%);
     -fx-effect: dropshadow(gaussian, #ff4b2bcc, 18, 0.35, 0, 4);
     -fx-font-size: 0.92em;
     -fx-opacity: 0.95;
 }
 .logout-btn, #logoutButton {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #ff4b2b 0%, #ff6a00 100%);
+    -fx-background-color: linear-gradient(100deg, #ff4b2b 0%, #ff6a00 100%);
     -fx-background-radius: 22px;
     -fx-text-fill: white;
     -fx-font-weight: bold;
@@ -130,7 +130,7 @@
     -fx-shadow-highlight-color: #fff;
 }
 .logout-btn:hover, #logoutButton:hover {
-    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #ff6a00 0%, #ff4b2b 100%);
+    -fx-background-color: linear-gradient(100deg, #ff6a00 0%, #ff4b2b 100%);
     -fx-effect: dropshadow(gaussian, #ff4b2bcc, 16, 0.32, 0, 4);
     -fx-font-size: 1.08em;
     -fx-opacity: 0.97;
@@ -170,7 +170,7 @@
     -fx-border-radius: 22px;
     -fx-border-width: 0;
     -fx-padding: 2.5em 2.5em 2.5em 2.5em;
-    /* -fx-backdrop-filter: blur(16px);  solo per documentazione, non supportato nativamente in JavaFX */
+    -fx-backdrop-filter: blur(16px); /* solo per documentazione, non supportato nativamente in JavaFX */
 }
 .anagrafica-nome {
     -fx-font-size: 2.3em;
@@ -231,4 +231,137 @@
     -fx-min-height: 18px;
     -fx-max-height: 18px;
     -fx-pref-height: 18px;
+}
+
+/* --- Livello Moderno Aesthetic --- */
+.livello-modern {
+    /* NESSUN background-color qui! */
+    -fx-background-radius: 18;
+    -fx-padding: 24 32 24 32;
+    -fx-effect: none;
+    -fx-spacing: 10;
+    -fx-alignment: center;
+    -fx-border-radius: 18;
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+.livello-icona {
+    -fx-effect: dropshadow(gaussian, #00c3ff55, 8, 0.2, 0, 2);
+    -fx-opacity: 0.92;
+}
+.livello-cerchio {
+    -fx-background-color: linear-gradient(135deg, #00c3ff 60%, #ff512f 100%);
+    -fx-background-radius: 50%;
+    -fx-min-width: 54px;
+    -fx-min-height: 54px;
+    -fx-max-width: 54px;
+    -fx-max-height: 54px;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(gaussian, #00c3ff44, 6, 0.18, 0, 1);
+    -fx-border-radius: 50%;
+    -fx-border-color: white;
+    -fx-border-width: 2px;
+    margin-top: 8px;
+}
+.livello-numero {
+    -fx-font-size: 2.1em;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.18), 2, 0.1, 0, 1);
+}
+.livello-progress {
+    -fx-accent: #00c3ff;
+    -fx-background-color: #232526;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-padding: 1 1 1 1;
+    -fx-min-height: 6px;
+    -fx-max-height: 6px;
+    -fx-pref-height: 6px;
+    -fx-effect: dropshadow(gaussian, #00c3ff33, 4, 0.12, 0, 1);
+}
+.livello-partite-mancanti {
+    -fx-font-size: 1em;
+    -fx-text-fill: #bbbbbb;
+    -fx-padding: 4 0 0 0;
+    -fx-alignment: center;
+    -fx-font-weight: 400;
+    -fx-effect: none;
+}
+.livello-header {
+    -fx-padding: 0 0 0 0;
+}
+.livello-titolo {
+    -fx-font-size: 1.1em;
+    -fx-font-weight: 400;
+    -fx-text-fill: #e0e0e0;
+    -fx-letter-spacing: 0.08em;
+}
+.livello-numero-evidenza {
+    -fx-font-size: 1.5em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fff;
+    -fx-padding: 0 0.2em 0 0.4em;
+}
+.livello-partite-giocate {
+    -fx-font-size: 1.3em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #baff3c;
+}
+.livello-slash {
+    -fx-font-size: 1.1em;
+    -fx-text-fill: #aaa;
+    -fx-padding: 0 0.1em;
+}
+.livello-soglia {
+    -fx-font-size: 1.1em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fff;
+}
+.livello-progress-bar {
+    -fx-accent: #fff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-min-height: 4px;
+    -fx-max-height: 4px;
+    -fx-pref-height: 4px;
+    -fx-effect: none;
+    -fx-background-color: transparent;
+    -fx-background-image: url('data:image/svg+xml;utf8,<svg width="180" height="4" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="1" width="180" height="2" rx="1" fill="none" stroke="%23cccccc" stroke-width="2" stroke-dasharray="18,10"/></svg>');
+    -fx-background-repeat: no-repeat;
+    -fx-background-position: center left;
+    -fx-background-size: 100% 100%;
+}
+.livello-partite-mancanti-bar {
+    -fx-font-size: 1.1em;
+    -fx-font-weight: 500;
+    -fx-text-fill: #2fffa0;
+    -fx-padding: 2 10 2 10;
+    -fx-background-radius: 8;
+    -fx-translate-x: -11px;
+}
+.livello-freccia {
+    -fx-font-size: 1.3em;
+    -fx-text-fill: #fff;
+    -fx-font-weight: bold;
+    -fx-padding: 0 0 0 8;
+}
+.segmento-pieno {
+    -fx-arc-width: 6;
+    -fx-arc-height: 6;
+    -fx-fill: #fff;
+    -fx-effect: dropshadow(gaussian, #00c3ff88, 4, 0.18, 0, 0);
+}
+.segmento-vuoto {
+    -fx-arc-width: 6;
+    -fx-arc-height: 6;
+    -fx-fill: #cccccc44;
+}
+.livello-corrente-label {
+    -fx-font-size: 1.05em;
+    -fx-font-weight: 500;
+    -fx-text-fill: #fff;
+    -fx-padding: 2 12 2 12;
+    -fx-translate-x: 17px;
+    -fx-effect: dropshadow(gaussian, #00c3ff33, 2, 0.10, 0, 1);
 }

@@ -17,6 +17,8 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Rectangle;
+import javafx.scene.paint.Color;
 import Model.DatabaseHelper;
 import javafx.scene.control.ButtonType;
 import javafx.scene.layout.GridPane;
@@ -73,6 +75,17 @@ public class ProfileController implements Initializable {
     private javafx.scene.control.ProgressBar livelloProgressBar;
     @FXML
     private Label partiteMancantiLabel;
+    @FXML
+    private Label prossimoLivelloLabel;
+    @FXML
+    private Label partiteGiocateLabel;
+    @FXML
+    private Label sogliaLivelloLabel;
+    @FXML
+    private HBox progressSegmentsBox;
+    @FXML
+    private Label livelloCorrenteLabel;
+
 
     @FXML
     void showprofile(ActionEvent event) {
@@ -130,6 +143,8 @@ public class ProfileController implements Initializable {
 
     @Override
     public void initialize(URL location, ResourceBundle resources) {
+        // Aggiorna subito il conteggio delle partite giocate eliminando le partite scadute
+        Model.DatabaseHelper.cleanExpiredPartite();
         String username = UserSession.getUsername();
         if (username != null && benvenutoLabel != null) {
             benvenutoLabel.setText("Benvenuto, " + username);
@@ -146,15 +161,32 @@ public class ProfileController implements Initializable {
             piedeLabel.setText(user.piedePreferito);
             zonaLabel.setText(user.zona);
             profileImageView.setImage(new Image(getClass().getResourceAsStream("/Icons/user-account-home.png")));
-            // Aggiorna barra livello
+            // Aggiorna dati livello
             LivelloInfo info = calcolaLivello(user.partiteGiocate);
-            System.out.println("[DEBUG] partiteGiocate=" + user.partiteGiocate + ", livello=" + info.livello + ", percentuale=" + info.percentuale + ", mancanti=" + info.partiteMancanti);
-            if (livelloLabel != null) livelloLabel.setText("Livello: " + info.livello);
-            if (livelloProgressBar != null) {
-                livelloProgressBar.setProgress(info.percentuale);
-                livelloProgressBar.setStyle("-fx-accent: #00c3ff;");
+            if (prossimoLivelloLabel != null) prossimoLivelloLabel.setText(String.valueOf(info.livello + 1));
+            if (partiteGiocateLabel != null) partiteGiocateLabel.setText(String.valueOf(info.partiteGiocateNelLivello));
+            if (sogliaLivelloLabel != null) sogliaLivelloLabel.setText(String.valueOf(info.partiteNecessarieNelLivello));
+            if (partiteMancantiLabel != null) partiteMancantiLabel.setText("Partite mancanti al prossimo livello: " + info.partiteMancanti + " 🚀");
+            if (livelloCorrenteLabel != null) {
+                livelloCorrenteLabel.setText("Livello Corrente: " + info.livello + " ⭐️");
             }
-            if (partiteMancantiLabel != null) partiteMancantiLabel.setText("Partite mancanti al prossimo livello: " + info.partiteMancanti);
+            // Aggiorna barra segmentata custom
+            if (progressSegmentsBox != null) {
+                progressSegmentsBox.getChildren().clear();
+                int tot = info.partiteNecessarieNelLivello;
+                int giocate = info.partiteGiocateNelLivello;
+                for (int i = 0; i < tot; i++) {
+                    Rectangle rect = new Rectangle(16, 8);
+                    rect.setArcWidth(6);
+                    rect.setArcHeight(6);
+                    if (i < giocate) {
+                        rect.setFill(Color.WHITE);
+                    } else {
+                        rect.setFill(Color.web("#cccccc", 0.27));
+                    }
+                    progressSegmentsBox.getChildren().add(rect);
+                }
+            }
         }
         hboxCentrale.widthProperty().addListener((obs, oldVal, newVal) -> {
             double half = newVal.doubleValue() / 2.0 - 10; // 10 = metà dello spacing
@@ -239,11 +271,15 @@ public class ProfileController implements Initializable {
         int partiteMancanti;
         int sogliaProssimoLivello;
         double percentuale;
-        LivelloInfo(int livello, int partiteMancanti, int sogliaProssimoLivello, double percentuale) {
+        int partiteGiocateNelLivello;
+        int partiteNecessarieNelLivello;
+        LivelloInfo(int livello, int partiteMancanti, int sogliaProssimoLivello, double percentuale, int partiteGiocateNelLivello, int partiteNecessarieNelLivello) {
             this.livello = livello;
             this.partiteMancanti = partiteMancanti;
             this.sogliaProssimoLivello = sogliaProssimoLivello;
             this.percentuale = percentuale;
+            this.partiteGiocateNelLivello = partiteGiocateNelLivello;
+            this.partiteNecessarieNelLivello = partiteNecessarieNelLivello;
         }
     }
 
@@ -251,7 +287,6 @@ public class ProfileController implements Initializable {
         int livello = 1;
         int soglia = 0;
         int incremento = 3;
-        int partiteTotali = 0;
         while (partiteGiocate >= soglia + incremento) {
             soglia += incremento;
             livello++;
@@ -262,6 +297,8 @@ public class ProfileController implements Initializable {
         double percentuale = (double)(partiteGiocate - soglia) / (incremento);
         if (percentuale < 0) percentuale = 0;
         if (percentuale > 1) percentuale = 1;
-        return new LivelloInfo(livello, partiteMancanti, sogliaProssimo, percentuale);
+        int partiteGiocateNelLivello = partiteGiocate - soglia;
+        int partiteNecessarieNelLivello = incremento;
+        return new LivelloInfo(livello, partiteMancanti, sogliaProssimo, percentuale, partiteGiocateNelLivello, partiteNecessarieNelLivello);
     }
 }

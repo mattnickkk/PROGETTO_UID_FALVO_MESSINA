@@ -404,4 +404,15 @@ public class DatabaseHelper {
         return partite;
     }
 
+    // Incrementa il campo partite_giocate per uno user dato lo username
+    public static void incrementaPartiteGiocate(String username) {
+        String sql = "UPDATE utenti SET partite_giocate = partite_giocate + 1 WHERE username = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, username);
+            pstmt.executeUpdate();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }

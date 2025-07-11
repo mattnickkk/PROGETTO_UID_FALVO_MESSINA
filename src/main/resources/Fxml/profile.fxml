@@ -14,6 +14,8 @@
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Circle?>
 
 <AnchorPane fx:id="baseProfilo" styleClass="paneprofilo" stylesheets="@stile.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.ProfileController">
    <children>
@@ -101,14 +103,25 @@
 
                   <!-- Colonna di destra -->
                   <VBox fx:id="colonnaDestra" spacing="10" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS" prefWidth="400">
-
-                     <!-- Pannello livello -->
-                     <VBox fx:id="boxLivello" alignment="CENTER" prefHeight="100" spacing="10" styleClass="riquadro" VBox.vgrow="ALWAYS">
-                        <Label fx:id="livelloLabel" text="Livello: 1" textFill="WHITE" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
-                        <ProgressBar fx:id="livelloProgressBar" prefWidth="220" prefHeight="18" progress="0.5" style="-fx-accent: linear-gradient(to right, #00c3ff, #ff512f); -fx-background-radius: 10;" />
-                        <Label fx:id="partiteMancantiLabel" text="Partite mancanti al prossimo livello: 3" textFill="WHITE" style="-fx-font-size: 13px;" />
+                     <!-- Card di sfondo per il livello -->
+                     <VBox alignment="CENTER" styleClass="riquadro" HBox.hgrow="ALWAYS" VBox.vgrow="NEVER" prefWidth="400">
+                        <VBox fx:id="boxLivello" alignment="CENTER" prefHeight="120" spacing="10" styleClass="livello-modern" VBox.vgrow="ALWAYS">
+                           <HBox alignment="CENTER_LEFT" spacing="8" styleClass="livello-header">
+                              <Label text="PROSSIMO LIVELLO" styleClass="livello-titolo" />
+                              <Label fx:id="prossimoLivelloLabel" text="2" styleClass="livello-numero-evidenza" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="partiteGiocateLabel" text="0" styleClass="livello-partite-giocate" />
+                              <Label text="/" styleClass="livello-slash" />
+                              <Label fx:id="sogliaLivelloLabel" text="10" styleClass="livello-soglia" />
+                           </HBox>
+                           <HBox fx:id="progressSegmentsBox" alignment="CENTER_LEFT" spacing="3" prefHeight="8" minHeight="8" maxHeight="8" />
+                           <HBox alignment="CENTER_LEFT" spacing="8">
+                              <Label fx:id="partiteMancantiLabel" text="-10 partite al prossimo livello 🚀" styleClass="livello-partite-mancanti-bar" />
+                              <Region HBox.hgrow="ALWAYS" />
+                              <Label fx:id="livelloCorrenteLabel" text="Livello Corrente: 1" styleClass="livello-corrente-label" />
+                           </HBox>
+                        </VBox>
                      </VBox>
-
                      <!-- Pannello statistiche -->
                      <VBox fx:id="boxStatistiche" alignment="CENTER" spacing="10" styleClass="riquadro" VBox.vgrow="ALWAYS">
                         <Label text="Statistiche giocatore" textFill="WHITE" />
