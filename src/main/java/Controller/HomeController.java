@@ -43,6 +43,12 @@ import javafx.scene.image.ImageView;
 import java.util.Map;
 import java.util.HashMap;
 import javafx.scene.layout.StackPane;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.ButtonType;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.control.TextField;
+import javafx.scene.paint.Paint;
+import javafx.scene.control.ComboBox;
 
 public class HomeController implements Initializable {
 
@@ -74,6 +80,9 @@ public class HomeController implements Initializable {
     private VBox calendarioCard;
     @FXML
     private VBox partiteCard;
+
+    @FXML
+    private Label cambiaZonaLabel;
 
     private LocalDate calendarioCurrentDate = LocalDate.now(); // Stato del mese visualizzato
 
@@ -123,6 +132,11 @@ public class HomeController implements Initializable {
     @Override
     public void initialize(URL location, ResourceBundle resources) {
         System.out.println("=== INIZIALIZZAZIONE HOME CONTROLLER ===");
+
+        // Collega evento click alla label Cambiala! sopra la card partite nella zona
+        if (cambiaZonaLabel != null) {
+            cambiaZonaLabel.setOnMouseClicked((MouseEvent e) -> showCambiaZonaPopup());
+        }
 
         String username = UserSession.getUsername();
         if (username != null && homeUsernameLabel != null) {
@@ -248,12 +262,14 @@ public class HomeController implements Initializable {
             // Se non ci sono partite, mostra un messaggio
             partiteContainer.getChildren().clear(); // Rimuovi il loading
             VBox noPartiteBox = new VBox();
-            noPartiteBox.setAlignment(javafx.geometry.Pos.TOP_CENTER);
+            noPartiteBox.setAlignment(javafx.geometry.Pos.CENTER);
             noPartiteBox.setFillWidth(true);
             Label noPartiteLabel = new Label("Nessuna partita disponibile nella tua zona");
-            noPartiteLabel.setStyle("-fx-text-fill: white; -fx-font-size: 12px;");
+            noPartiteLabel.setStyle("-fx-text-fill: white; -fx-font-size: 12px; -fx-alignment: center;");
             noPartiteLabel.setWrapText(true);
+            noPartiteLabel.setMaxWidth(Double.MAX_VALUE);
             noPartiteBox.getChildren().add(noPartiteLabel);
+            partiteContainer.setAlignment(javafx.geometry.Pos.CENTER); // Allinea tutto il contenuto al centro
             partiteContainer.getChildren().add(noPartiteBox);
             System.out.println("Nessuna partita disponibile");
         } else {
@@ -373,6 +389,31 @@ public class HomeController implements Initializable {
         }
 
         rightContent.getChildren().addAll(prenotazioniLabel, prenotatiButton);
+
+        // === BOTTONE ELIMINA SOLO PER ORGANIZZATORE ===
+        if (currentUsername != null && currentUsername.equals(partita.getCreatoreUsername())) {
+            Button eliminaButton = new Button("Elimina");
+            eliminaButton.setStyle("-fx-background-color: #ff4b2b; -fx-background-radius: 8; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 12px; -fx-cursor: hand; -fx-padding: 4 0 4 0; margin-top: 6px;");
+            eliminaButton.setMinWidth(80);
+            eliminaButton.setPrefWidth(100);
+            eliminaButton.setMaxWidth(120);
+            eliminaButton.setMinHeight(25);
+            eliminaButton.setPrefHeight(30);
+            eliminaButton.setMaxHeight(35);
+            eliminaButton.setOnAction(event -> {
+                boolean conferma = showConfermaEliminazione();
+                if (conferma) {
+                    boolean deleted = Model.DatabaseHelper.deletePartita(partita.getId());
+                    if (deleted) {
+                        showFeedback(new Label(), "Partita eliminata con successo", true);
+                        loadPartiteInZona();
+                    } else {
+                        showFeedback(new Label(), "Errore nell'eliminazione della partita", false);
+                    }
+                }
+            });
+            rightContent.getChildren().add(eliminaButton);
+        }
 
         // Layout principale con HBox per posizionare contenuto a sinistra e destra
         HBox mainLayout = new HBox(15);
@@ -612,10 +653,8 @@ public class HomeController implements Initializable {
         dialogStage.setTitle("Partite prenotate");
 
         javafx.scene.layout.VBox root = new javafx.scene.layout.VBox(18);
-        root.setStyle(""
-                + "-fx-background-color: linear-gradient(to bottom right, #232526, #414345 90%);"
-                + "-fx-effect: dropshadow(gaussian, #00c3ff55, 18, 0.12, 0, 6);"
-                + "-fx-padding: 18 24 18 24;" // padding interno solo per il contenuto
+        root.setStyle(
+                "-fx-effect: dropshadow(gaussian, #00c3ff55, 18, 0.12, 0, 6);"
         );
         root.setAlignment(Pos.TOP_CENTER);
 
@@ -625,11 +664,11 @@ public class HomeController implements Initializable {
 
         for (Partita p : partite) {
             javafx.scene.layout.VBox partitaBox = new javafx.scene.layout.VBox(6);
-            partitaBox.setStyle(""
-                    + "-fx-background-color: rgba(0,195,255,0.10);"
-                    + "-fx-background-radius: 18;"
-                    + "-fx-padding: 12 20 10 20;" // padding leggermente ridotto
-                    + "-fx-effect: dropshadow(gaussian, #00c3ff22, 4, 0.1, 0, 1);"
+            partitaBox.setStyle(
+                    "-fx-background-color: rgba(0,195,255,0.10);"
+                            + "-fx-background-radius: 18;"
+                            + "-fx-padding: 12 20 10 20;" // padding leggermente ridotto
+                            + "-fx-effect: dropshadow(gaussian, #00c3ff22, 4, 0.1, 0, 1);"
             );
             partitaBox.setAlignment(Pos.TOP_LEFT);
 
@@ -644,16 +683,16 @@ public class HomeController implements Initializable {
         }
 
         javafx.scene.control.Button closeBtn = new javafx.scene.control.Button("Chiudi");
-        closeBtn.setStyle(""
-                + "-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c);"
-                + "-fx-background-radius: 12;"
-                + "-fx-text-fill: #232526;"
-                + "-fx-font-family: 'Segoe UI', 'Arial', sans-serif;"
-                + "-fx-font-weight: bold;"
-                + "-fx-font-size: 16px;"
-                + "-fx-cursor: hand;"
-                + "-fx-padding: 8 32 8 32;"
-                + "-fx-effect: dropshadow(gaussian, #00c3ff44, 4, 0.1, 0, 1);"
+        closeBtn.setStyle(
+                "-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c);"
+                        + "-fx-background-radius: 12;"
+                        + "-fx-text-fill: #232526;"
+                        + "-fx-font-family: 'Segoe UI', 'Arial', sans-serif;"
+                        + "-fx-font-weight: bold;"
+                        + "-fx-font-size: 16px;"
+                        + "-fx-cursor: hand;"
+                        + "-fx-padding: 8 32 8 32;"
+                        + "-fx-effect: dropshadow(gaussian, #00c3ff44, 4, 0.1, 0, 1);"
         );
         closeBtn.setOnAction(e -> dialogStage.close());
         javafx.scene.layout.HBox btnBox = new javafx.scene.layout.HBox(closeBtn);
@@ -669,9 +708,9 @@ public class HomeController implements Initializable {
         root.setMinHeight(minHeight);
         // Rimuovo setPrefSize, setMaxSize e setMaxHeight per lasciare il VBox adattarsi al contenuto
 
-        // Crea uno StackPane trasparente come root della scena
+        // Crea uno StackPane come root della scena e applica il background qui
         javafx.scene.layout.StackPane stackRoot = new javafx.scene.layout.StackPane();
-        stackRoot.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
+        stackRoot.setStyle("-fx-background-color: linear-gradient(to bottom right, #232526, #414345 90%); -fx-background-radius: 18; -fx-padding: 0;");
         stackRoot.getChildren().add(root);
         StackPane.setAlignment(root, Pos.CENTER);
 
@@ -714,5 +753,125 @@ public class HomeController implements Initializable {
             LocalDate giorno = partita.getOrario().toLocalDate();
             partitePrenotatePerGiorno.computeIfAbsent(giorno, k -> new java.util.ArrayList<>()).add(partita);
         }
+    }
+
+    // Mostra un dialog moderno di conferma eliminazione
+    private boolean showConfermaEliminazione() {
+        Alert alert = new Alert(AlertType.CONFIRMATION);
+        alert.setTitle("Conferma eliminazione partita");
+        alert.setHeaderText(" Sei sicuro di voler eliminare questa partita?");
+        alert.setContentText("Questa azione è irreversibile e la partita verrà rimossa per tutti i giocatori.");
+        // Personalizzazione estetica robusta
+        DialogPane dialogPane = alert.getDialogPane();
+        dialogPane.setStyle("-fx-background-color: linear-gradient(to bottom right, #232526, #414345 90%); " +
+                "-fx-border-radius: 18; -fx-background-radius: 18; -fx-effect: dropshadow(gaussian, #ff512f55, 18, 0.12, 0, 6);"+
+                "-fx-font-family: 'Segoe UI', 'Arial', sans-serif; -fx-font-size: 15px;");
+        try {
+            // Applica lo stile dopo il rendering della dialog
+            javafx.application.Platform.runLater(() -> {
+                Node headerLabel = dialogPane.lookup(".header-panel .label");
+                if (headerLabel != null) {
+                    headerLabel.setStyle("-fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 8 0 8 0;");
+                }
+                Node headerPanel = dialogPane.lookup(".header-panel");
+                if (headerPanel != null) {
+                    headerPanel.setStyle("-fx-background-color: transparent;");
+                    for (Node n : headerPanel.lookupAll(".label")) {
+                        if (n instanceof javafx.scene.control.Label) {
+                            n.setStyle("-fx-text-fill: white; -fx-font-size: 17px; -fx-font-weight: bold; -fx-padding: 8 0 8 0;");
+                        }
+                    }
+                }
+            });
+            ButtonType okButtonType = ButtonType.OK;
+            ButtonType cancelButtonType = ButtonType.CANCEL;
+            Button okBtn = (Button) dialogPane.lookupButton(okButtonType);
+            if (okBtn != null) {
+                okBtn.setStyle("-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 12; -fx-font-size: 15px; -fx-cursor: hand; -fx-padding: 6 24 6 24; margin-right: 8px;");
+            }
+            Button cancelBtn = (Button) dialogPane.lookupButton(cancelButtonType);
+            if (cancelBtn != null) {
+                cancelBtn.setStyle("-fx-background-color: #bbbbbb; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-background-radius: 12; -fx-font-size: 15px; -fx-cursor: hand; -fx-padding: 6 24 6 24; margin-left: 8px;");
+            }
+        } catch (Exception e) {
+            // Se qualcosa va storto, mostra comunque il dialog senza personalizzazione avanzata
+        }
+        // Rimuovi l'icona di default della finestra di dialogo
+        alert.setGraphic(null);
+        java.util.Optional<javafx.scene.control.ButtonType> result = alert.showAndWait();
+        return result.isPresent() && result.get() == ButtonType.OK;
+    }
+
+    // Popup per cambiare la zona
+    private void showCambiaZonaPopup() {
+        javafx.stage.Stage dialogStage = new javafx.stage.Stage();
+        dialogStage.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+        dialogStage.setResizable(false);
+        dialogStage.setTitle("Cambia zona");
+        dialogStage.setWidth(500); // aumentata la larghezza
+        dialogStage.setHeight(320); // aumentata l'altezza
+        VBox root = new VBox(18);
+        root.setAlignment(Pos.CENTER);
+        // Sfondo grigio pieno, senza radius
+        root.setStyle("-fx-background-color: linear-gradient(to bottom right, #232526, #414345 90%);");
+        Label title = new Label("Seleziona la nuova zona (Provincia):");
+        title.setStyle("-fx-text-fill: #00c3ff; -fx-font-size: 16px; -fx-font-weight: bold; -fx-padding: 0 0 8 0;");
+        ComboBox<String> provinciaComboBox = new ComboBox<>();
+        provinciaComboBox.setPromptText("Seleziona zona");
+        provinciaComboBox.setStyle("-fx-background-radius: 10; -fx-background-color: #f5f5f7; -fx-font-size: 15px; -fx-padding: 8 12 8 12;");
+        provinciaComboBox.setMaxWidth(220);
+        provinciaComboBox.getItems().addAll(
+                "Agrigento", "Alessandria", "Ancona", "Aosta", "Arezzo", "Ascoli Piceno", "Asti", "Avellino", "Bari", "Barletta-Andria-Trani", "Belluno", "Benevento", "Bergamo", "Biella", "Bologna", "Bolzano", "Brescia", "Brindisi", "Cagliari", "Caltanissetta", "Campobasso", "Carbonia-Iglesias", "Caserta", "Catania", "Catanzaro", "Chieti", "Como", "Cosenza", "Cremona", "Crotone", "Cuneo", "Enna", "Fermo", "Ferrara", "Firenze", "Foggia", "Forlì-Cesena", "Frosinone", "Genova", "Gorizia", "Grosseto", "Imperia", "Isernia", "La Spezia", "L'Aquila", "Latina", "Lecce", "Lecco", "Livorno", "Lodi", "Lucca", "Macerata", "Mantova", "Massa-Carrara", "Matera", "Medio Campidano", "Messina", "Milano", "Modena", "Monza e della Brianza", "Napoli", "Novara", "Nuoro", "Ogliastra", "Olbia-Tempio", "Oristano", "Padova", "Palermo", "Parma", "Pavia", "Perugia", "Pesaro e Urbino", "Pescara", "Piacenza", "Pisa", "Pistoia", "Pordenone", "Potenza", "Prato", "Ragusa", "Ravenna", "Reggio Calabria", "Reggio Emilia", "Rieti", "Rimini", "Roma", "Rovigo", "Salerno", "Sassari", "Savona", "Siena", "Siracusa", "Sondrio", "Taranto", "Teramo", "Terni", "Torino", "Trapani", "Trento", "Treviso", "Trieste", "Udine", "Varese", "Venezia", "Verbano-Cusio-Ossola", "Vercelli", "Verona", "Vibo Valentia", "Vicenza", "Viterbo"
+        );
+        HBox btnBox = new HBox(16);
+        btnBox.setAlignment(Pos.CENTER);
+        javafx.scene.control.Button confermaBtn = new javafx.scene.control.Button("Conferma");
+        confermaBtn.setStyle("-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c); -fx-background-radius: 12; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand; -fx-padding: 6 24 6 24;");
+        javafx.scene.control.Button annullaBtn = new javafx.scene.control.Button("Annulla");
+        annullaBtn.setStyle("-fx-background-color: #bbbbbb; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-background-radius: 12; -fx-font-size: 15px; -fx-cursor: hand; -fx-padding: 6 24 6 24;");
+        btnBox.getChildren().addAll(confermaBtn, annullaBtn);
+        Label feedback = new Label("");
+        feedback.setStyle("-fx-text-fill: #ff512f; -fx-font-size: 13px; -fx-padding: 6 0 0 0;");
+        root.getChildren().addAll(title, provinciaComboBox, btnBox, feedback);
+        Scene scene = new Scene(root);
+        dialogStage.setScene(scene);
+        confermaBtn.setOnAction(e -> {
+            String nuovaZona = provinciaComboBox.getValue();
+            if (nuovaZona == null || nuovaZona.isEmpty()) {
+                feedback.setText("Seleziona una zona valida.");
+                return;
+            }
+            String username = Controller.UserSession.getUsername();
+            String zonaAttuale = null;
+            if (username != null) {
+                zonaAttuale = Model.DatabaseHelper.getUserZona(username);
+            }
+            if (zonaAttuale != null && nuovaZona.equalsIgnoreCase(zonaAttuale)) {
+                feedback.setTextFill(Paint.valueOf("#ff512f"));
+                feedback.setText("Questa è già la tua zona attuale!");
+                return;
+            }
+            if (username != null && Model.DatabaseHelper.updateUserZona(username, nuovaZona)) {
+                feedback.setTextFill(Paint.valueOf("#4CAF50"));
+                feedback.setText("Zona aggiornata con successo!");
+                // Mostra il messaggio per 1 secondo prima di chiudere la finestra
+                new Thread(() -> {
+                    try {
+                        Thread.sleep(2500);
+                        javafx.application.Platform.runLater(dialogStage::close);
+                    } catch (InterruptedException ex) {
+                        ex.printStackTrace();
+                        javafx.application.Platform.runLater(dialogStage::close);
+                    }
+                }).start();
+                // Aggiorna la schermata
+                loadPartiteInZona();
+            } else {
+                feedback.setTextFill(Paint.valueOf("#ff512f"));
+                feedback.setText("Errore nell'aggiornamento della zona.");
+            }
+        });
+        annullaBtn.setOnAction(e -> dialogStage.close());
+        dialogStage.showAndWait();
     }
 }

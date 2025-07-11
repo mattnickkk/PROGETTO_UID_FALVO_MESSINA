@@ -473,4 +473,34 @@ public class DatabaseHelper {
         }
         return leaderboard;
     }
+
+    // Elimina una partita dal database dato il suo id
+    public static boolean deletePartita(int partitaId) {
+        String sql = "DELETE FROM partite WHERE id = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, partitaId);
+            int rowsAffected = pstmt.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    // Aggiorna la zona di un utente dato lo username
+    public static boolean updateUserZona(String username, String nuovaZona) {
+        String sql = "UPDATE utenti SET zona = ? WHERE username = ?";
+        try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, nuovaZona);
+            pstmt.setString(2, username);
+            int rowsAffected = pstmt.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
+

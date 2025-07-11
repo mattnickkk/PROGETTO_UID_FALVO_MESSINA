@@ -113,10 +113,12 @@ public class ProfileController implements Initializable {
     public void showCreateMatch(ActionEvent actionEvent) {
         try {
             Parent createMatchPane = FXMLLoader.load(getClass().getResource("/Fxml/create-match.fxml"));
-            // Bind della dimensione alla root corrente (base) solo se possibile
+
+            // Bind della dimensione alla root corrente (base) solo se è una Region
             if (createMatchPane instanceof javafx.scene.layout.Region) {
-                ((javafx.scene.layout.Region) createMatchPane).prefWidthProperty().bind(baseProfilo.widthProperty());
-                ((javafx.scene.layout.Region) createMatchPane).prefHeightProperty().bind(baseProfilo.heightProperty());
+                javafx.scene.layout.Region region = (javafx.scene.layout.Region) createMatchPane;
+                region.prefWidthProperty().bind(baseProfilo.widthProperty());
+                region.prefHeightProperty().bind(baseProfilo.heightProperty());
             }
             baseProfilo.getChildren().setAll(createMatchPane);
         } catch (Exception e) {

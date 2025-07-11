@@ -455,3 +455,35 @@
     -fx-min-width: 0;
     -fx-min-height: 0;
 }
+
+/* Scrollbar moderna e trasparente */
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+.scroll-pane {
+    -fx-background-color: transparent;
+}
+.scroll-bar:vertical, .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+.scroll-bar:vertical .thumb, .scroll-bar:horizontal .thumb {
+    -fx-background-color: #bbbbbb;
+    -fx-background-insets: 0;
+    -fx-background-radius: 8px;
+    -fx-opacity: 0.85;
+    -fx-effect: dropshadow(gaussian, #00000033, 4, 0.18, 0, 1);
+}
+.scroll-bar:vertical .track, .scroll-bar:horizontal .track {
+    -fx-background-color: transparent;
+    -fx-background-radius: 8px;
+}
+.scroll-bar:vertical .increment-button, .scroll-bar:vertical .decrement-button,
+.scroll-bar:horizontal .increment-button, .scroll-bar:horizontal .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+    -fx-shape: "";
+}
+.scroll-bar:vertical .thumb:hover, .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #888888;
+    -fx-opacity: 1;
+}
