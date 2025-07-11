@@ -11,6 +11,9 @@ import javafx.scene.control.Button;
 import javafx.stage.Stage;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
+import javafx.scene.shape.Circle;
 import Controller.UserSession;
 import Model.DatabaseHelper;
 
@@ -23,9 +26,19 @@ public class LoginController {
     private Button loginButton;
     @FXML
     private Label loginMessage;
+    @FXML
+    private ImageView logoImageView;
 
     @FXML
     private void initialize() {
+        // Carica il logo da risorse
+        if (logoImageView != null) {
+            logoImageView.setImage(new Image(getClass().getResourceAsStream("/Images/logoomatch4you.png")));
+            // Rendi il logo rotondo
+            double radius = Math.min(logoImageView.getFitWidth(), logoImageView.getFitHeight()) / 2;
+            Circle clip = new Circle(radius, radius, radius);
+            logoImageView.setClip(clip);
+        }
         // Forza la finestra a 350x350 e non resizable se siamo nella schermata di login
         javafx.application.Platform.runLater(() -> {
             Stage stage = (Stage) usernameField.getScene().getWindow();

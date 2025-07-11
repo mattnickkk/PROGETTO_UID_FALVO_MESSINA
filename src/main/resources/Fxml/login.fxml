@@ -1,29 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.*?>
-<GridPane xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="10" vgap="10" fx:controller="Controller.LoginController"
+<GridPane xmlns:fx="http://javafx.com/fxml" alignment="CENTER" hgap="10" vgap="35" fx:controller="Controller.LoginController"
           minWidth="350" minHeight="350" maxWidth="350" maxHeight="350" prefWidth="350" prefHeight="350"
-          style="-fx-background-color: linear-gradient(to bottom right, #232526, #414345); -fx-padding: 40; -fx-effect: dropshadow(gaussian, #00000088, 20, 0.2, 0, 4); -fx-border-width: 0; -fx-border-color: transparent;">
+          style="-fx-background-color: linear-gradient(to bottom right, #232526, #414345); -fx-padding: 32; -fx-effect: dropshadow(gaussian, #00000088, 20, 0.2, 0, 4); -fx-border-width: 0; -fx-border-color: transparent; -fx-background-radius: 18;">
     <columnConstraints>
         <ColumnConstraints percentWidth="40" hgrow="ALWAYS" />
         <ColumnConstraints percentWidth="60" hgrow="ALWAYS" />
     </columnConstraints>
     <rowConstraints>
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
-        <RowConstraints percentHeight="20" vgrow="ALWAYS" />
+        <RowConstraints percentHeight="18" vgrow="ALWAYS" /> <!-- Logo -->
+        <RowConstraints percentHeight="14" vgrow="ALWAYS" /> <!-- Titolo -->
+        <RowConstraints percentHeight="14" vgrow="ALWAYS" /> <!-- Username -->
+        <RowConstraints percentHeight="14" vgrow="ALWAYS" /> <!-- Password -->
+        <RowConstraints percentHeight="14" vgrow="ALWAYS" /> <!-- Login -->
+        <RowConstraints percentHeight="14" vgrow="ALWAYS" /> <!-- Registrati -->
+        <RowConstraints percentHeight="12" vgrow="ALWAYS" /> <!-- Messaggio -->
     </rowConstraints>
-    <Label text="MATCH4YOU" GridPane.columnSpan="2" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-size: 32px; -fx-font-weight: bold; -fx-text-fill: #00c3ff; -fx-effect: dropshadow(gaussian, #00000088, 8, 0.2, 0, 2);" GridPane.vgrow="ALWAYS" />
-    <Label text="Username:" GridPane.rowIndex="1" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
-    <TextField fx:id="usernameField" promptText="Inserisci username" GridPane.rowIndex="1" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
-    <Label text="Password:" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px;" />
-    <PasswordField fx:id="passwordField" promptText="Inserisci password" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" style="-fx-background-radius: 10; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888;" />
-    <Button text="Login" fx:id="loginButton" onAction="#handleLogin" defaultButton="true" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
-            style="-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c); -fx-background-radius: 10; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #00000044, 4, 0.2, 0, 2);"
-            styleClass="login-btn" />
-    <Button text="Registrati" fx:id="registerButton" onAction="#goToRegister" GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
-            style="-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-background-radius: 10; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand; margin-top: 10px;" />
-    <Label fx:id="loginMessage" text="" GridPane.columnSpan="2" GridPane.rowIndex="5" GridPane.columnIndex="0" style="-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-alignment: center;" />
+    <!-- Logo -->
+    <ImageView fx:id="logoImageView" GridPane.rowIndex="0" GridPane.columnIndex="1" fitHeight="54" fitWidth="54" pickOnBounds="true" preserveRatio="true"
+               style="-fx-effect: dropshadow(gaussian, #00c3ff88, 8, 0.3, 0, 2); -fx-margin: 0 0 0 16;" />
+    <!-- Titolo -->
+    <Label text="MATCH4YOU" GridPane.columnSpan="2" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #00c3ff; -fx-effect: dropshadow(gaussian, #00000088, 8, 0.2, 0, 2); -fx-alignment: center;" GridPane.vgrow="ALWAYS" />
+    <!-- Username -->
+    <Label text="Username:" GridPane.rowIndex="2" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px; -fx-font-weight: 500;" />
+    <TextField fx:id="usernameField" promptText="Inserisci username" GridPane.rowIndex="2" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS"
+               style="-fx-background-radius: 14; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888; -fx-font-size: 15px; -fx-padding: 6 12; -fx-border-radius: 14; -fx-border-color: #00c3ff; -fx-border-width: 1; -fx-margin: 20 0 0 0;" />
+    <!-- Password -->
+    <Label text="Password:" GridPane.rowIndex="3" GridPane.columnIndex="0" GridPane.vgrow="ALWAYS" style="-fx-text-fill: #ffffff; -fx-font-size: 15px; -fx-font-weight: 500;" />
+    <PasswordField fx:id="passwordField" promptText="Inserisci password" GridPane.rowIndex="3" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS"
+                   style="-fx-background-radius: 14; -fx-background-color: #f0f0f0; -fx-prompt-text-fill: #888; -fx-font-size: 15px; -fx-padding: 6 12; -fx-border-radius: 14; -fx-border-color: #00c3ff; -fx-border-width: 1; -fx-margin: 20 0 0 0;" />
+    <!-- Login Button -->
+    <Button text="Login" fx:id="loginButton" onAction="#handleLogin" defaultButton="true" GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
+            style="-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c); -fx-background-radius: 14; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-font-size: 16px; -fx-cursor: hand; -fx-effect: dropshadow(gaussian, #00000044, 4, 0.2, 0, 2); -fx-padding: 8 0; -fx-margin: 20 0 15 0;" />
+    <!-- Register Button -->
+    <Button text="Registrati" fx:id="registerButton" onAction="#goToRegister" GridPane.rowIndex="5" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS" maxWidth="Infinity" maxHeight="Infinity"
+            style="-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-background-radius: 14; -fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand; -fx-padding: 8 0; -fx-margin: 15 0 0 0;" />
+    <!-- Messaggio di errore/login -->
+    <Label fx:id="loginMessage" text="" GridPane.columnSpan="2" GridPane.rowIndex="6" GridPane.columnIndex="0" style="-fx-text-fill: #ff4b2b; -fx-font-size: 14px; -fx-alignment: center; -fx-font-weight: bold;" />
 </GridPane>
