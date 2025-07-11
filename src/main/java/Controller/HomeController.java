@@ -428,6 +428,10 @@ public class HomeController implements Initializable {
                 prenotazioniLabel.setText("📋 " + newCount + " prenotati");
 
                 showFeedback(feedbackLabel, "✅ Prenotazione annullata con successo!", true);
+
+                // AGGIUNTA: aggiorna la mappa e refresha il calendario
+                loadPartitePrenotatePerGiorno();
+                renderCalendarioWithHeader();
             } else {
                 showFeedback(feedbackLabel, "❌ Errore nell'annullamento della prenotazione", false);
             }
@@ -446,6 +450,10 @@ public class HomeController implements Initializable {
 
                 showFeedback(feedbackLabel, "✅ Prenotazione confermata! Data: " +
                         partita.getOrario().format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")), true);
+
+                // AGGIUNTA: aggiorna la mappa e refresha il calendario
+                loadPartitePrenotatePerGiorno();
+                renderCalendarioWithHeader();
             } else {
                 showFeedback(feedbackLabel, "❌ Errore nella prenotazione", false);
             }
@@ -604,55 +612,75 @@ public class HomeController implements Initializable {
         dialogStage.setTitle("Partite prenotate");
 
         javafx.scene.layout.VBox root = new javafx.scene.layout.VBox(18);
-        root.setStyle("-fx-background-color: #181c22; -fx-background-radius: 32; -fx-padding: 32 32 24 32; -fx-border-color: transparent; -fx-border-width: 0;");
+        root.setStyle(""
+                + "-fx-background-color: linear-gradient(to bottom right, #232526, #414345 90%);"
+                + "-fx-effect: dropshadow(gaussian, #00c3ff55, 18, 0.12, 0, 6);"
+                + "-fx-padding: 18 24 18 24;" // padding interno solo per il contenuto
+        );
         root.setAlignment(Pos.TOP_CENTER);
 
         javafx.scene.control.Label title = new javafx.scene.control.Label("Partite prenotate il " + giorno.format(java.time.format.DateTimeFormatter.ofPattern("dd/MM/yyyy")));
-        title.setStyle("-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #00c3ff; -fx-padding: 0 0 10 0;");
+        title.setStyle("-fx-font-size: 22px; -fx-font-family: 'Segoe UI', 'Arial', sans-serif; -fx-font-weight: bold; -fx-text-fill: linear-gradient(to right, #00c3ff, #ffff1c); -fx-padding: 0 0 16 0; -fx-effect: dropshadow(gaussian, #00c3ff44, 2, 0.1, 0, 1);");
         root.getChildren().add(title);
 
         for (Partita p : partite) {
-            javafx.scene.layout.VBox partitaBox = new javafx.scene.layout.VBox(4);
-            partitaBox.setStyle("-fx-background-color: rgba(24,28,34,0.92); -fx-background-radius: 24; -fx-padding: 12 18 10 18; -fx-border-color: transparent; -fx-border-width: 0;");
+            javafx.scene.layout.VBox partitaBox = new javafx.scene.layout.VBox(6);
+            partitaBox.setStyle(""
+                    + "-fx-background-color: rgba(0,195,255,0.10);"
+                    + "-fx-background-radius: 18;"
+                    + "-fx-padding: 12 20 10 20;" // padding leggermente ridotto
+                    + "-fx-effect: dropshadow(gaussian, #00c3ff22, 4, 0.1, 0, 1);"
+            );
             partitaBox.setAlignment(Pos.TOP_LEFT);
 
             javafx.scene.control.Label luogo = new javafx.scene.control.Label("\uD83C\uDFDF️  " + p.getLuogo());
-            luogo.setStyle("-fx-font-size: 15px; -fx-text-fill: #00c3ff; -fx-font-weight: bold;");
+            luogo.setStyle("-fx-font-size: 16px; -fx-font-family: 'Segoe UI', 'Arial', sans-serif; -fx-text-fill: #00c3ff; -fx-font-weight: bold;");
             javafx.scene.control.Label orario = new javafx.scene.control.Label("\uD83D\uDD52  " + p.getOrario().format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")));
-            orario.setStyle("-fx-font-size: 14px; -fx-text-fill: #fff;");
+            orario.setStyle("-fx-font-size: 15px; -fx-font-family: 'Segoe UI', 'Arial', sans-serif; -fx-text-fill: #fff; -fx-font-weight: 600;");
             javafx.scene.control.Label zona = new javafx.scene.control.Label("\uD83D\uDCCD  " + p.getZona());
-            zona.setStyle("-fx-font-size: 14px; -fx-text-fill: #bbbbbb;");
+            zona.setStyle("-fx-font-size: 14px; -fx-font-family: 'Segoe UI', 'Arial', sans-serif; -fx-text-fill: #bbbbbb; -fx-font-weight: 500;");
             partitaBox.getChildren().addAll(luogo, orario, zona);
             root.getChildren().add(partitaBox);
         }
 
         javafx.scene.control.Button closeBtn = new javafx.scene.control.Button("Chiudi");
-        closeBtn.setStyle("-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c); -fx-background-radius: 8; -fx-text-fill: #232526; -fx-font-weight: bold; -fx-font-size: 15px; -fx-cursor: hand; -fx-padding: 6 24 6 24; -fx-effect: dropshadow(gaussian, #00c3ff44, 4, 0.1, 0, 1);");
+        closeBtn.setStyle(""
+                + "-fx-background-color: linear-gradient(to right, #00c3ff, #ffff1c);"
+                + "-fx-background-radius: 12;"
+                + "-fx-text-fill: #232526;"
+                + "-fx-font-family: 'Segoe UI', 'Arial', sans-serif;"
+                + "-fx-font-weight: bold;"
+                + "-fx-font-size: 16px;"
+                + "-fx-cursor: hand;"
+                + "-fx-padding: 8 32 8 32;"
+                + "-fx-effect: dropshadow(gaussian, #00c3ff44, 4, 0.1, 0, 1);"
+        );
         closeBtn.setOnAction(e -> dialogStage.close());
         javafx.scene.layout.HBox btnBox = new javafx.scene.layout.HBox(closeBtn);
         btnBox.setAlignment(Pos.CENTER);
-        btnBox.setPadding(new javafx.geometry.Insets(18,0,0,0));
+        btnBox.setPadding(new javafx.geometry.Insets(24,0,0,0));
         root.getChildren().add(btnBox);
 
         // Ottieni la dimensione della finestra del popup
-        double width = 420;
-        double height = 420;
-        root.setPrefSize(width, height);
-        root.setMinSize(width, height);
-        root.setMaxSize(width, height);
+        double width = 440;
+        double minHeight = 220; // Altezza minima elegante
+        root.setPrefWidth(width);
+        root.setMinWidth(width);
+        root.setMinHeight(minHeight);
+        // Rimuovo setPrefSize, setMaxSize e setMaxHeight per lasciare il VBox adattarsi al contenuto
 
         // Crea uno StackPane trasparente come root della scena
         javafx.scene.layout.StackPane stackRoot = new javafx.scene.layout.StackPane();
-        stackRoot.setStyle("-fx-background-color: transparent;");
+        stackRoot.setStyle("-fx-background-color: transparent; -fx-padding: 0;");
         stackRoot.getChildren().add(root);
         StackPane.setAlignment(root, Pos.CENTER);
 
-        javafx.scene.Scene scene = new javafx.scene.Scene(stackRoot, width, height);
+        javafx.scene.Scene scene = new javafx.scene.Scene(stackRoot, width, javafx.scene.layout.Region.USE_COMPUTED_SIZE);
         scene.setFill(javafx.scene.paint.Color.TRANSPARENT);
         dialogStage.setScene(scene);
-        dialogStage.initStyle(javafx.stage.StageStyle.UNDECORATED);
         dialogStage.setWidth(width);
-        dialogStage.setHeight(height);
+        // Non imposto l'altezza dello stage: si adatta al contenuto
+        dialogStage.sizeToScene();
         dialogStage.centerOnScreen();
         dialogStage.showAndWait();
     }
