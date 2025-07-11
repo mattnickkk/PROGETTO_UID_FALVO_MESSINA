@@ -78,3 +78,157 @@
     -fx-background-radius: 14;
     -fx-border-radius: 14;
 }
+
+/* Responsive label per dati anagrafici profilo */
+.profile-data-label {
+    -fx-font-size: 15px;
+    -fx-text-fill: white;
+    -fx-font-weight: normal;
+    -fx-padding: 2 0 2 0;
+}
+.profile-data-label-title {
+    -fx-font-weight: bold;
+}
+.profile-data-label-large {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+.profile-delete-btn, #deleteAccountButton {
+    -fx-background-color: linear-gradient(90deg, #ff512f 0%, #dd2476 100%);
+    -fx-background-radius: 22px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 0.50em;
+    -fx-cursor: hand;
+    -fx-padding: 15 0 15 0;
+    -fx-effect: dropshadow(gaussian, #ff4b2b88, 12, 0.25, 0, 2);
+    -fx-border-radius: 22px;
+    -fx-border-width: 0;
+    -fx-transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+    /* Glass effect (solo documentazione, non nativo JavaFX): backdrop-filter: blur(8px); */
+    -fx-shadow-highlight-color: #fff;
+}
+.profile-delete-btn:hover, #deleteAccountButton:hover {
+    -fx-background-color: linear-gradient(90deg, #ff512f 0%, #ff6a00 100%);
+    -fx-effect: dropshadow(gaussian, #ff4b2bcc, 18, 0.35, 0, 4);
+    -fx-font-size: 0.92em;
+    -fx-opacity: 0.95;
+}
+.logout-btn, #logoutButton {
+    -fx-background-color: linear-gradient(100deg, #ff4b2b 0%, #ff6a00 100%);
+    -fx-background-radius: 22px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 1em;
+    -fx-cursor: hand;
+    -fx-padding: 10 24 10 24;
+    -fx-effect: dropshadow(gaussian, #ff4b2b88, 10, 0.22, 0, 2);
+    -fx-border-radius: 22px;
+    -fx-border-width: 0;
+    -fx-transition: all 0.22s cubic-bezier(0.4,0,0.2,1);
+    /* Glass effect (solo documentazione, non nativo JavaFX): backdrop-filter: blur(6px); */
+    -fx-shadow-highlight-color: #fff;
+}
+.logout-btn:hover, #logoutButton:hover {
+    -fx-background-color: linear-gradient(100deg, #ff6a00 0%, #ff4b2b 100%);
+    -fx-effect: dropshadow(gaussian, #ff4b2bcc, 16, 0.32, 0, 4);
+    -fx-font-size: 1.08em;
+    -fx-opacity: 0.97;
+}
+
+/* Responsive: aumenta font-size e spacing su schermi grandi */
+@media screen and (min-width: 900px) {
+    .profile-data-label {
+        -fx-font-size: 19px;
+        -fx-padding: 6 0 6 0;
+    }
+    .profile-data-label-large {
+        -fx-font-size: 28px;
+    }
+    .profile-delete-btn {
+        -fx-font-size: 22px;
+    }
+}
+@media screen and (min-width: 1200px) {
+    .profile-data-label {
+        -fx-font-size: 22px;
+        -fx-padding: 10 0 10 0;
+    }
+    .profile-data-label-large {
+        -fx-font-size: 32px;
+    }
+    .profile-delete-btn {
+        -fx-font-size: 26px;
+    }
+}
+
+/* Card anagrafica moderna */
+.card-anagrafica {
+    /* background-color rimossa per effetto vetro */
+    -fx-background-radius: 22px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 18, 0.2, 0, 4);
+    -fx-border-radius: 22px;
+    -fx-border-width: 0;
+    -fx-padding: 2.5em 2.5em 2.5em 2.5em;
+    -fx-backdrop-filter: blur(16px); /* solo per documentazione, non supportato nativamente in JavaFX */
+}
+.anagrafica-nome {
+    -fx-font-size: 2.3em;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 0 0 0.5em 0;
+}
+.anagrafica-titolo {
+    -fx-font-size: 1.22em;
+    -fx-font-weight: bold;
+    -fx-text-fill: #fff;
+    -fx-padding: 0 0.7em 0 0;
+    -fx-background-color: transparent;
+}
+.anagrafica-valore {
+    -fx-font-size: 1.08em;
+    -fx-text-fill: #e0e0e0;
+    -fx-padding: 0 0 0 1.3em;
+    -fx-background-color: transparent;
+}
+
+@media screen and (min-width: 900px) {
+    .anagrafica-nome {
+        -fx-font-size: 2.8em;
+    }
+    .anagrafica-titolo {
+        -fx-font-size: 1.38em;
+    }
+    .anagrafica-valore {
+        -fx-font-size: 1.18em;
+    }
+    .card-anagrafica {
+        -fx-padding: 3.5em 3.5em 3.5em 3.5em;
+    }
+}
+@media screen and (min-width: 1200px) {
+    .anagrafica-nome {
+        -fx-font-size: 3.2em;
+    }
+    .anagrafica-titolo {
+        -fx-font-size: 1.6em;
+    }
+    .anagrafica-valore {
+        -fx-font-size: 1.28em;
+    }
+    .card-anagrafica {
+        -fx-padding: 4em 4em 4em 4em;
+    }
+}
+
+#livelloProgressBar {
+    -fx-accent: #00c3ff;
+    -fx-background-color: #232526;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 2 2 2 2;
+    -fx-effect: dropshadow(gaussian, #00c3ff55, 8, 0.2, 0, 2);
+    -fx-min-height: 18px;
+    -fx-max-height: 18px;
+    -fx-pref-height: 18px;
+}

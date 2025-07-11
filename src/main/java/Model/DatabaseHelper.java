@@ -269,6 +269,32 @@ public class DatabaseHelper {
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
              Statement stmt = conn.createStatement()) {
 
+            // 1. Trova tutte le partite scadute
+            String selectSql = "SELECT id FROM partite WHERE orario < NOW()";
+            try (PreparedStatement selectStmt = conn.prepareStatement(selectSql);
+                 ResultSet rs = selectStmt.executeQuery()) {
+                while (rs.next()) {
+                    int partitaId = rs.getInt("id");
+                    // 2. Trova tutti gli utenti prenotati a questa partita
+                    String utentiSql = "SELECT utente_id FROM prenotazioni WHERE partita_id = ?";
+                    try (PreparedStatement utentiStmt = conn.prepareStatement(utentiSql)) {
+                        utentiStmt.setInt(1, partitaId);
+                        try (ResultSet utentiRs = utentiStmt.executeQuery()) {
+                            while (utentiRs.next()) {
+                                int utenteId = utentiRs.getInt("utente_id");
+                                // 3. Incrementa il contatore partite_giocate
+                                String updateSql = "UPDATE utenti SET partite_giocate = partite_giocate + 1 WHERE id = ?";
+                                try (PreparedStatement updateStmt = conn.prepareStatement(updateSql)) {
+                                    updateStmt.setInt(1, utenteId);
+                                    updateStmt.executeUpdate();
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            // 4. Elimina le partite scadute (logica originale)
             String deleteSql = "DELETE FROM partite WHERE orario < NOW()";
             System.out.println("Esecuzione SQL: " + deleteSql);
 
@@ -301,7 +327,8 @@ public class DatabaseHelper {
     public static class User {
         public String username, nome, cognome, telefono, ruolo, piedePreferito, zona, email;
         public java.sql.Date dataNascita, dataIscrizione;
-        public User(String username, String nome, String cognome, java.sql.Date dataNascita, String telefono, String ruolo, String piedePreferito, String zona, String email, java.sql.Date dataIscrizione) {
+        public int partiteGiocate;
+        public User(String username, String nome, String cognome, java.sql.Date dataNascita, String telefono, String ruolo, String piedePreferito, String zona, String email, java.sql.Date dataIscrizione, int partiteGiocate) {
             this.username = username;
             this.nome = nome;
             this.cognome = cognome;
@@ -312,11 +339,12 @@ public class DatabaseHelper {
             this.zona = zona;
             this.email = email;
             this.dataIscrizione = dataIscrizione;
+            this.partiteGiocate = partiteGiocate;
         }
     }
 
     public static User getUserByUsername(String username) {
-        String sql = "SELECT username, nome, cognome, data_nascita, telefono, ruolo, piede_preferito, zona, email, data_iscrizione FROM utenti WHERE username = ?";
+        String sql = "SELECT username, nome, cognome, data_nascita, telefono, ruolo, piede_preferito, zona, email, data_iscrizione, partite_giocate FROM utenti WHERE username = ?";
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
@@ -332,7 +360,8 @@ public class DatabaseHelper {
                         rs.getString("piede_preferito"),
                         rs.getString("zona"),
                         rs.getString("email"),
-                        rs.getDate("data_iscrizione")
+                        rs.getDate("data_iscrizione"),
+                        rs.getInt("partite_giocate")
                 );
             }
         } catch (SQLException e) {

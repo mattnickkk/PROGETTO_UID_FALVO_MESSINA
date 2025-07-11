@@ -19,6 +19,7 @@ import javafx.scene.layout.VBox;
 import javafx.scene.layout.HBox;
 import Model.DatabaseHelper;
 import javafx.scene.control.ButtonType;
+import javafx.scene.layout.GridPane;
 
 public class ProfileController implements Initializable {
     @FXML
@@ -64,6 +65,14 @@ public class ProfileController implements Initializable {
     private Label dataIscrizioneLabel;
     @FXML
     private Button deleteAccountButton;
+    @FXML
+    private GridPane gridAnagrafica;
+    @FXML
+    private Label livelloLabel;
+    @FXML
+    private javafx.scene.control.ProgressBar livelloProgressBar;
+    @FXML
+    private Label partiteMancantiLabel;
 
     @FXML
     void showprofile(ActionEvent event) {
@@ -137,6 +146,15 @@ public class ProfileController implements Initializable {
             piedeLabel.setText(user.piedePreferito);
             zonaLabel.setText(user.zona);
             profileImageView.setImage(new Image(getClass().getResourceAsStream("/Icons/user-account-home.png")));
+            // Aggiorna barra livello
+            LivelloInfo info = calcolaLivello(user.partiteGiocate);
+            System.out.println("[DEBUG] partiteGiocate=" + user.partiteGiocate + ", livello=" + info.livello + ", percentuale=" + info.percentuale + ", mancanti=" + info.partiteMancanti);
+            if (livelloLabel != null) livelloLabel.setText("Livello: " + info.livello);
+            if (livelloProgressBar != null) {
+                livelloProgressBar.setProgress(info.percentuale);
+                livelloProgressBar.setStyle("-fx-accent: #00c3ff;");
+            }
+            if (partiteMancantiLabel != null) partiteMancantiLabel.setText("Partite mancanti al prossimo livello: " + info.partiteMancanti);
         }
         hboxCentrale.widthProperty().addListener((obs, oldVal, newVal) -> {
             double half = newVal.doubleValue() / 2.0 - 10; // 10 = metà dello spacing
@@ -147,24 +165,51 @@ public class ProfileController implements Initializable {
     }
 
     private void showDeleteAccountDialog() {
-        javafx.scene.control.Alert alert = new javafx.scene.control.Alert(javafx.scene.control.Alert.AlertType.CONFIRMATION);
-        alert.setTitle("Conferma eliminazione account");
-        alert.setHeaderText(null);
-        alert.setContentText("Sei sicuro di voler eliminare definitivamente il tuo account? Questa azione è irreversibile.");
-        alert.getDialogPane().setStyle("-fx-background-color: rgba(30,30,30,0.98); -fx-background-radius: 18; -fx-border-radius: 18; -fx-border-color: #ff512f; -fx-border-width: 2px;");
-        alert.getDialogPane().lookup(".content.label").setStyle("-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;");
-        alert.getDialogPane().lookup(".label").setStyle("-fx-text-fill: white;");
-        alert.getDialogPane().getScene().getWindow().sizeToScene();
-        ButtonType elimina = new ButtonType("Elimina", javafx.scene.control.ButtonBar.ButtonData.OK_DONE);
-        ButtonType annulla = new ButtonType("Annulla", javafx.scene.control.ButtonBar.ButtonData.CANCEL_CLOSE);
-        alert.getButtonTypes().setAll(elimina, annulla);
-        ((Button) alert.getDialogPane().lookupButton(elimina)).setStyle("-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand;");
-        ((Button) alert.getDialogPane().lookupButton(annulla)).setStyle("-fx-background-color: #232526; -fx-text-fill: white; -fx-background-radius: 12; -fx-cursor: hand;");
-        alert.showAndWait().ifPresent(response -> {
-            if (response == elimina) {
-                eliminaAccount();
-            }
+        // Crea una nuova Stage personalizzata
+        javafx.stage.Stage dialogStage = new javafx.stage.Stage();
+        dialogStage.initModality(javafx.stage.Modality.WINDOW_MODAL);
+        javafx.stage.Window owner = baseProfilo.getScene().getWindow();
+        if (owner != null) {
+            dialogStage.initOwner(owner);
+        }
+        dialogStage.setResizable(false);
+        dialogStage.setWidth(480);
+        dialogStage.setHeight(160);
+        dialogStage.setFullScreen(false);
+        dialogStage.setMaximized(false);
+        dialogStage.setAlwaysOnTop(true);
+        dialogStage.setTitle("Conferma eliminazione account");
+
+        // Layout
+        javafx.scene.layout.VBox root = new javafx.scene.layout.VBox(12);
+        root.setStyle("-fx-background-color: rgba(30,30,30,0.98); -fx-background-radius: 12; -fx-padding: 16 24 16 24;");
+        javafx.scene.control.Label label = new javafx.scene.control.Label("Sei sicuro di voler eliminare definitivamente il tuo account? Questa azione è irreversibile.");
+        label.setStyle("-fx-text-fill: white; -fx-font-size: 15px; -fx-font-weight: bold;");
+        label.setWrapText(true);
+        label.setMaxWidth(432); // 480 - padding laterali
+        javafx.scene.layout.HBox buttonBox = new javafx.scene.layout.HBox(18);
+        buttonBox.setStyle("-fx-alignment: center; -fx-padding: 0 0 0 0;");
+        javafx.scene.control.Button eliminaBtn = new javafx.scene.control.Button("Elimina");
+        eliminaBtn.setStyle("-fx-background-color: linear-gradient(to right, #ff512f, #dd2476); -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 12; -fx-cursor: hand; -fx-padding: 8 24 8 24;");
+        javafx.scene.control.Button annullaBtn = new javafx.scene.control.Button("Annulla");
+        annullaBtn.setStyle("-fx-background-color: #232526; -fx-text-fill: white; -fx-background-radius: 12; -fx-cursor: hand; -fx-padding: 8 24 8 24;");
+        buttonBox.getChildren().addAll(eliminaBtn, annullaBtn);
+        root.getChildren().addAll(label, buttonBox);
+        javafx.scene.Scene scene = new javafx.scene.Scene(root);
+        scene.setFill(javafx.scene.paint.Color.BLACK);
+        dialogStage.setScene(scene);
+        // Centra rispetto alla finestra principale
+        if (owner != null) {
+            dialogStage.setX(owner.getX() + (owner.getWidth() - dialogStage.getWidth()) / 2);
+            dialogStage.setY(owner.getY() + (owner.getHeight() - dialogStage.getHeight()) / 2);
+        }
+        // Azioni bottoni
+        eliminaBtn.setOnAction(e -> {
+            dialogStage.close();
+            eliminaAccount();
         });
+        annullaBtn.setOnAction(e -> dialogStage.close());
+        dialogStage.showAndWait();
     }
 
     private void eliminaAccount() {
@@ -183,5 +228,40 @@ public class ProfileController implements Initializable {
                 e.printStackTrace();
             }
         }
+    }
+
+    /**
+     * Calcola livello, partite mancanti e percentuale avanzamento.
+     * Progressione: 3, 5, 9, 15, 23, ...
+     */
+    private static class LivelloInfo {
+        int livello;
+        int partiteMancanti;
+        int sogliaProssimoLivello;
+        double percentuale;
+        LivelloInfo(int livello, int partiteMancanti, int sogliaProssimoLivello, double percentuale) {
+            this.livello = livello;
+            this.partiteMancanti = partiteMancanti;
+            this.sogliaProssimoLivello = sogliaProssimoLivello;
+            this.percentuale = percentuale;
+        }
+    }
+
+    private LivelloInfo calcolaLivello(int partiteGiocate) {
+        int livello = 1;
+        int soglia = 0;
+        int incremento = 3;
+        int partiteTotali = 0;
+        while (partiteGiocate >= soglia + incremento) {
+            soglia += incremento;
+            livello++;
+            incremento += 2 * (livello - 1); // progressione: 3, 5, 9, 15, 23...
+        }
+        int sogliaProssimo = soglia + incremento;
+        int partiteMancanti = sogliaProssimo - partiteGiocate;
+        double percentuale = (double)(partiteGiocate - soglia) / (incremento);
+        if (percentuale < 0) percentuale = 0;
+        if (percentuale > 1) percentuale = 1;
+        return new LivelloInfo(livello, partiteMancanti, sogliaProssimo, percentuale);
     }
 }
