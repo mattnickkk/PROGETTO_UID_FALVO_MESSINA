@@ -6,6 +6,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 public class DatabaseHelper {
     private static final String DB_URL = "jdbc:mysql://metro.proxy.rlwy.net:33021/match4you";
@@ -14,13 +15,18 @@ public class DatabaseHelper {
 
 
     public static boolean checkLogin(String username, String password) {
-        String sql = "SELECT * FROM utenti WHERE username = ? AND password = ?";
+        String sql = "SELECT password FROM utenti WHERE username = ?";
         try (Connection conn = DriverManager.getConnection(DB_URL, DB_USER, DB_PASS);
              PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setString(1, username);
-            pstmt.setString(2, password);
             ResultSet rs = pstmt.executeQuery();
-            return rs.next();
+            if (rs.next()) {
+                String hashedPassword = rs.getString("password");
+                BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+                return encoder.matches(password, hashedPassword);
+            } else {
+                return false;
+            }
         } catch (SQLException e) {
             e.printStackTrace();
             return false;

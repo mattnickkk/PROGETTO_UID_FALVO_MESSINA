@@ -10,6 +10,7 @@ import javafx.scene.control.DatePicker;
 import Model.DatabaseHelper;
 
 import java.time.LocalDate;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 
 public class RegisterController {
     @FXML
@@ -63,7 +64,10 @@ public class RegisterController {
             registerMessage.setText("Utente già esistente!");
             return;
         }
-        if (DatabaseHelper.insertUser(username, password, zona, nome, cognome, java.sql.Date.valueOf(dataNascita), telefono, ruolo, piede, email)) {
+        // Cripta la password prima di salvarla
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder(12);
+        String encryptedPassword = encoder.encode(password);
+        if (DatabaseHelper.insertUser(username, encryptedPassword, zona, nome, cognome, java.sql.Date.valueOf(dataNascita), telefono, ruolo, piede, email)) {
             registerMessage.setText("Registrazione avvenuta con successo!");
         } else {
             registerMessage.setText("Errore durante la registrazione!");

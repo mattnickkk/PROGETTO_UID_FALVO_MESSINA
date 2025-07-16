@@ -50,7 +50,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.paint.Paint;
 import javafx.scene.control.ComboBox;
 
-public class HomeController implements Initializable {
+public class  HomeController implements Initializable {
 
     public Button Homebuttonprofile;
     @FXML

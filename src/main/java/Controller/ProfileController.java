@@ -91,7 +91,7 @@ public class ProfileController implements Initializable {
 
     @FXML
     void showprofile(ActionEvent event) {
-        System.out.println("SI GIA NTRO PROFILE MINCHIU");
+        System.out.println("SEI GIA NEL PROFILEEEEEEEE");
 
     }
 
